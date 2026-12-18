@@ -88,7 +88,7 @@
     "memosShowHeatmap": {% if theme_config.memosShowHeatmap %}true{% else %}false{% endif %}
   }</script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
   {# ---------- 阅读进度条（仅文章页注入显示样式） ---------- #}
   {% if theme_config.showReadingProgress %}<div class="reading-progress" id="reading-progress" style="display:none"></div>{% endif %}

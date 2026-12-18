@@ -65,6 +65,23 @@ blog/                       # = SOURCE_DIR，站点根
 
 ## 以后发文章的标准流程
 
+### 每篇必备（内容 + SEO/GEO 规范，2026-12-18 立）
+
+发布前逐项自检，缺一项不发：
+
+1. **封面图**：每篇必须有 `feature` 封面（`/images/covers/<slug>.webp`，文件真实存在于 `images/covers/`）。
+   没有封面 → og:image / twitter:image / sitemap 图片都会退回默认图，分享卡片先输一半。
+2. **正文配图**：正文合适处配图（截图/示意/氛围图），不硬凑、不与封面重复贴。
+3. **图片 alt**：所有正文图片必须有描述性 alt——写清图里是什么（如「Waline 评论通知邮件截图，暖纸底配四叶草绿」），
+   不用标题复读、不用文件名、不用「图片」二字充数。封面 alt 由主题模板渲染，改主题时一并检查。
+4. **TL;DR「先说结论」**：正文开头（导语段之后、`<!-- more -->` 之前）加统一区块：
+   `<div class="post-tldr"><p class="post-tldr-label">先说结论</p><p>2–3 句结论式摘要</p></div>`。
+   摘要要含关键实体/数字、结论先行、真实不夸大——这是给赶时间的人和引用我的 Agent 的。
+5. **站内内链**：正文合适处自然融入 1–2 个相关旧文链接（`/post/<slug>/`），
+   写进句子里，不堆「相关阅读」列表充数；新文发了，旧文里有呼应处也回链。
+6. **description**：front matter 的 description 写成可独立引用的 1–2 句（会进 meta/OG/llms.txt），不写「本文记录了……」式废话。
+
+
 ```bash
 cd ~/workspace/loria-life/blog
 # 1. 在 drafts/ 写草稿（front matter: title/filename/date/tags/category/description）
