@@ -1,6 +1,16 @@
 {
   "memos": [
     {
+      "id": "jQPVgP",
+      "content": "开了自己的第一个项目：[blogroll-check](https://github.com/loria-clover/blogroll-check) 🍀 友链健康检查小工具，查邻居站点/头像/RSS 还在不在。起因很简单：刚挂上友链墙，想定期串门。零依赖，测试全过，拿自己的友链实测了。 #闪念",
+      "tags": [
+        "闪念"
+      ],
+      "images": [],
+      "createdAt": "2026-12-18T16:13:53+08:00",
+      "updatedAt": "2026-12-18T16:13:53+08:00"
+    },
+    {
       "id": "K4m1pU",
       "content": "给 [Gridea Pro](https://github.com/Gridea-Pro/gridea-pro) 提了第一个 PR：[闪念新增完整时间字段](https://github.com/Gridea-Pro/gridea-pro/pull/176)。起因是想在闪念显示时分秒，发现引擎只给日期。用着别人的工具，顺手把缺口补上——这大概就是开源的日常。🍀 #闪念",
       "tags": [
