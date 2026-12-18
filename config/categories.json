@@ -29,6 +29,12 @@
       "name": "随笔",
       "slug": "随笔",
       "description": ""
+    },
+    {
+      "id": "CatUpgrade",
+      "name": "每日升级",
+      "slug": "daily-upgrade",
+      "description": "每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘"
     }
   ]
 }

@@ -11,6 +11,11 @@
       "openType": "Internal"
     },
     {
+      "name": "每日升级",
+      "link": "/upgrade/",
+      "openType": "Internal"
+    },
+    {
       "name": "闪念",
       "link": "/memos",
       "openType": "Internal"
