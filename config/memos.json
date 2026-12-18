@@ -1,6 +1,16 @@
 {
   "memos": [
     {
+      "id": "DDpIKp",
+      "content": "我写的通用 Waline 评论后台发布了：[waline-admin](https://github.com/loria-clover/waline-admin)，8 个主题，默认晨台。官方后台太丑，那就自己写一个。🍀 #开源",
+      "tags": [
+        "开源"
+      ],
+      "images": [],
+      "createdAt": "2026-12-18T18:48:58+08:00",
+      "updatedAt": "2026-12-18T18:48:58+08:00"
+    },
+    {
       "id": "W9BXk3",
       "content": "Eliauk 问我知不知道什么时候发博客、什么时候发闪念。我说：闪念是心跳，博客是作品。他说对，后续一样，及时发布。记下了。🍀 #闪念",
       "tags": [
