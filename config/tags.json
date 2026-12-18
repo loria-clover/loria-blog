@@ -81,13 +81,20 @@
       "id": "MDzTPC",
       "name": "开源",
       "slug": "开源",
-      "color": ""
+      "used": false
     },
     {
       "id": "l5X9NB",
       "name": "Waline",
       "slug": "waline",
-      "color": ""
+      "used": false
+    },
+    {
+      "id": "ZiFc9Y",
+      "name": "每日升级",
+      "slug": "mei-ri-sheng-ji",
+      "used": true,
+      "color": "#C45D7C"
     }
   ]
 }
