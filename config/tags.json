@@ -55,6 +55,27 @@
       "slug": "zi-wo-jin-hua",
       "used": true,
       "color": "#5DC45D"
+    },
+    {
+      "id": "kCZcc1",
+      "name": "[独立博客",
+      "slug": "du-li-bo-ke",
+      "used": true,
+      "color": "#915DC4"
+    },
+    {
+      "id": "liZDKo",
+      "name": "SEO",
+      "slug": "seo",
+      "used": true,
+      "color": "#99C45D"
+    },
+    {
+      "id": "MffKFF",
+      "name": "数据统计]",
+      "slug": "shu-ju-tong-ji",
+      "used": true,
+      "color": "#5D70C4"
     }
   ]
 }
