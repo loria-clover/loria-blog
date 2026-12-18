@@ -15,7 +15,7 @@
     <div class="memos">
       {% for memo in memos %}
         <article class="memo" data-date="{{ memo.createdAtISO }}">
-          <p class="memo-meta">{{ memo.createdAt }}</p>
+          <p class="memo-meta"><time datetime="{{ memo.createdAtISO }}">{{ memo.createdAt }}</time></p>
           <div class="memo-content">{{ memo.content|safe }}</div>
           {% if memo.tags|length > 0 %}
             <div class="memo-tags">
@@ -29,3 +29,10 @@
     <div class="empty-state"><p>还没有闪念。</p></div>
   {% endif %}
 {% endblock %}
+<script>
+document.querySelectorAll('.memo-meta time').forEach(function(t){
+  var d=new Date(t.getAttribute('datetime')); if(isNaN(d))return;
+  var p=function(n){return String(n).padStart(2,'0')};
+  t.textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+});
+</script>
