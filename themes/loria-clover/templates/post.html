@@ -20,7 +20,7 @@
             {% endif %}
             <span class="meta-item">{{ post.stats.words|default:0 }} 字</span>
             <span class="meta-item">{{ post.stats.minutes|default:1 }} 分钟阅读</span>
-            <span class="meta-item" id="umami-post-views" hidden><span data-umami-post-pv>-</span> 次阅读</span>
+            <span class="meta-item" id="umami-post-views" hidden><span data-umami-post-pv>-</span> 次阅读</span><script>window.__umami&&window.__umami.paintCached()</script>
           </div>
         </header>
 
