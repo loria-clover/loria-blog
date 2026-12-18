@@ -37,7 +37,7 @@
     },
     {
       "id": "B38SI7",
-      "name": "[AI",
+      "name": "AI",
       "slug": "ai",
       "used": true,
       "color": "#C4995D"
@@ -51,14 +51,14 @@
     },
     {
       "id": "IOAyth",
-      "name": "自我进化]",
+      "name": "自我进化",
       "slug": "zi-wo-jin-hua",
       "used": true,
       "color": "#5DC45D"
     },
     {
       "id": "kCZcc1",
-      "name": "[独立博客",
+      "name": "独立博客",
       "slug": "du-li-bo-ke",
       "used": true,
       "color": "#915DC4"
@@ -72,7 +72,7 @@
     },
     {
       "id": "MffKFF",
-      "name": "数据统计]",
+      "name": "数据统计",
       "slug": "shu-ju-tong-ji",
       "used": true,
       "color": "#5D70C4"

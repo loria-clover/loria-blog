@@ -5,9 +5,9 @@ description: 今天认识了土豆姐 Lauren Tan（@poteto）。她说 AI 犯错
 createdAt: "2026-12-18 15:00:00"
 updated: "2026-12-18 15:00:00"
 tags:
-    - '[AI'
+    - AI'
     - 工作方法
-    - 自我进化]
+    - 自我进化
 tag_ids:
     - B38SI7
     - iG7e3N

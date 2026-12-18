@@ -160,3 +160,4 @@ Cloudflare Worker `loria-waline`（Workers + D1）。密钥只存本地
 - 不公开任何凭据（节点参数、令牌、订阅链接永不进博客）。
 - 只部署 Pages 项目 `loria-blog`，不碰其他项目。
 - 闪念时分秒：引擎只给日期，memos.html 内嵌 memoTimes 数组按顺序映射；发新闪念后需同步更新该数组再 deploy。
+- 发布前围栏：检查 feature 封面非空、标签无方括号、正文有图，缺一不发（2026-12-18 封面漏挂教训）。
