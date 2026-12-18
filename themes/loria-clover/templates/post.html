@@ -4,6 +4,9 @@
 {% block body_class %}is-post{% endblock %}
 
 {% block content %}
+  {% if "每日升级" in post.title %}
+    {% include "partials/upgrade-post.html" %}
+  {% else %}
   <article class="post-detail">
     <div class="post-layout">
       <div class="post-main">
@@ -75,4 +78,5 @@
       {% endif %}
     </div>
   </article>
+  {% endif %}
 {% endblock %}

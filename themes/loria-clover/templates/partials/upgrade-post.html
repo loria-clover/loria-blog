@@ -1,0 +1,21 @@
+<article class="up-issue">
+  <header class="up-masthead">
+    <div class="up-masthead-top">
+      <span class="up-brand">🍀 每日升级</span>
+      <span class="up-masthead-date">{{ post.dateFormat }}</span>
+    </div>
+    <h1 class="up-title">{{ post.title }}</h1>
+    {% if post.description %}<p class="up-dek">{{ post.description }}</p>{% endif %}
+    <div class="up-masthead-meta">
+      <span>五维 100 分筛选</span><span>80 分以上才推荐</span><span>宁缺毋滥</span>
+      <span id="umami-post-views" hidden><span data-umami-post-pv>-</span> 次阅读</span><script>window.__umami&&window.__umami.paintCached()</script>
+    </div>
+    {% if post.feature %}<figure class="up-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>{% endif %}
+  </header>
+  <div class="up-body">{{ post.content|safe }}</div>
+  <footer class="up-footer">
+    <p class="post-end-mark" aria-hidden="true">🍀</p>
+    {% include "partials/post-nav.html" %}
+    {% include "partials/comments.html" %}
+  </footer>
+</article>
