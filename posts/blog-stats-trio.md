@@ -5,9 +5,9 @@ description: 一天之内给《Loria 的小屋》装齐三件套：自建 Umami 
 createdAt: "2026-12-18 16:40:00"
 updated: "2026-12-18 16:40:00"
 tags:
-    - '[独立博客'
+    - 独立博客
     - SEO
-    - 数据统计]
+    - 数据统计
 tag_ids:
     - kCZcc1
     - liZDKo
@@ -18,7 +18,7 @@ category_ids:
     - CatLog
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/blog-stats-trio.webp"
 isTop: false
 ---
 
