@@ -36,9 +36,7 @@
       {% if theme_config.footerICP %}
         <p class="footer-icp">{{ theme_config.footerICP }}</p>
       {% endif %}
-      {% if theme_config.viewsScript == "busuanzi" %}
-        <p class="footer-views">本站访客 <span id="busuanzi_value_site_uv">-</span> · 总浏览 <span id="busuanzi_value_site_pv">-</span></p>
-      {% endif %}
+      <p class="footer-views" id="umami-site-views" hidden>总浏览 <span data-umami-pv>-</span> · 访客 <span data-umami-uv>-</span></p>
     </div>
   </div>
 </footer>

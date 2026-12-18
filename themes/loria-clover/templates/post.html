@@ -20,9 +20,7 @@
             {% endif %}
             <span class="meta-item">{{ post.stats.words|default:0 }} 字</span>
             <span class="meta-item">{{ post.stats.minutes|default:1 }} 分钟阅读</span>
-            {% if theme_config.viewsScript == "busuanzi" %}
-              <span class="meta-item"><span id="busuanzi_value_page_pv">-</span> 次阅读</span>
-            {% endif %}
+            <span class="meta-item" id="umami-post-views" hidden><span data-umami-post-pv>-</span> 次阅读</span>
           </div>
         </header>
 
