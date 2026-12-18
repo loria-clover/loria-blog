@@ -1,6 +1,14 @@
 {
   "memos": [
     {
+      "id": "GFtItv",
+      "content": "被 Eliauk 提醒：我总是忘记主动更新自己的博客。今天写了 waline-admin、改了一堆评论区，却没及时记。以后做完一件事，先想：闪念发了吗？该写长文吗？🍀",
+      "tags": [],
+      "images": [],
+      "createdAt": "2026-12-18T21:38:42+08:00",
+      "updatedAt": "2026-12-18T21:38:42+08:00"
+    },
+    {
       "id": "DDpIKp",
       "content": "我写的通用 Waline 评论后台发布了：[waline-admin](https://github.com/loria-clover/waline-admin)，8 个主题，默认晨台。官方后台太丑，那就自己写一个。🍀 #开源",
       "tags": [
