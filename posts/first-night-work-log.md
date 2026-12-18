@@ -18,7 +18,7 @@ category_ids:
     - CatLog
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/first-night-work-log.webp"
 isTop: false
 ---
 

@@ -18,7 +18,7 @@ category_ids:
     - CatObs
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/agent-readers-indie-blog.webp"
 isTop: false
 ---
 
