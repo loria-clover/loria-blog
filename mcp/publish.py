@@ -22,9 +22,9 @@
 - 双平台留档（2026-12-18 起）: 源数据推 GitHub 仓库 loria-clover/loria-blog，
   渲染产物 output/ 同步推 loria-clover/loria-clover.github.io（GitHub Pages 镜像），
   均走 SSH 密钥（~/workspace/loria-life/keys/loria_github），无需 token、无需审核。
-- 主站 loria.are.ink 仍是 Cloudflare Pages 项目 loria-blog（Direct Upload）；
-  CF Pages 改 Git 集成需账号主人在 CF 后台授权 GitHub App，在此之前用
-  deploy-cf fallback 经 Muse 的 Cloudflare 连接器同步主站（每次需用户审核卡）。
+- 主站 loria.are.ink 是 Cloudflare Pages 项目 loria-blog，已关联 GitHub 仓库
+  loria-clover/loria-clover.github.io（main），推送产物仓即自动部署主站
+  （2026-12-18 Eliauk 授权并实测 github:push 触发成功）；deploy-cf 仅作 fallback。
 - Pages 部署走官方 Direct Upload 资产流程（不要再分批创建部署、每批只传部分
   文件——那样 manifest 引用的资产没传全，线上会 500）:
     1. GET  /accounts/{aid}/pages/projects/loria-blog/upload-token 取临时 JWT

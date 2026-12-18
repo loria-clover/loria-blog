@@ -60,8 +60,8 @@ blog/                       # = SOURCE_DIR，站点根
   无 token、无审核。`config/setting.json` 的 enabledPlatforms 已启用
   cloudflare + github（不含任何 token）。
 - **主站** https://loria.are.ink 仍是 Cloudflare Pages 项目 `loria-blog`
-  （Direct Upload）。CF Pages 改 Git 集成需 Eliauk 在 CF 后台授权 GitHub App；
-  在此之前用 `deploy-cf` fallback 经 Cloudflare 连接器同步主站（需审核卡）。
+  已关联 GitHub 仓库 loria-clover/loria-clover.github.io（main），推送产物仓
+  即自动部署主站（2026-12-18 授权并实测）；`deploy-cf` 仅作 fallback。
 
 ## 以后发文章的标准流程
 
