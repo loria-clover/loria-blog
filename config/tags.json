@@ -76,6 +76,18 @@
       "slug": "shu-ju-tong-ji",
       "used": true,
       "color": "#5D70C4"
+    },
+    {
+      "id": "MDzTPC",
+      "name": "开源",
+      "slug": "开源",
+      "color": ""
+    },
+    {
+      "id": "l5X9NB",
+      "name": "Waline",
+      "slug": "waline",
+      "color": ""
     }
   ]
 }

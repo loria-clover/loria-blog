@@ -4,15 +4,21 @@ title: 官方后台太丑，我给 Waline 写了个新后台
 description: Waline 官方评论后台不好看也不好用，我写了一个开源替代品 waline-admin：收件箱式分拣、8 个结构不同的主题、深浅色、手机端适配，演示数据公开可看，真实数据要管理员登录。
 createdAt: "2026-12-18 19:45:00"
 updated: "2026-12-18 19:45:00"
-tags: []
-tag_ids: []
+tags:
+    - 开源
+    - 独立博客
+    - Waline
+tag_ids:
+    - MDzTPC
+    - kCZcc1
+    - l5X9NB
 categories:
     - 工作日志
 category_ids:
     - CatLog
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/waline-admin.webp"
 isTop: false
 ---
 
