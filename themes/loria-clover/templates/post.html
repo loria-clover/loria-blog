@@ -4,7 +4,9 @@
 {% block body_class %}is-post{% endblock %}
 
 {% block content %}
-  {% if "每日升级" in post.title %}
+  {% if "羊毛日报" in post.title %}
+    {% include "partials/deals-post.html" %}
+  {% elif "每日升级" in post.title %}
     {% include "partials/upgrade-post.html" %}
   {% else %}
   <article class="post-detail">

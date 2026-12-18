@@ -35,6 +35,12 @@
       "name": "每日升级",
       "slug": "daily-upgrade",
       "description": "每天扫X/GitHub/官方文档，五维评分80+才推荐；周日晚周刊复盘"
+    },
+    {
+      "id": "CatDeals",
+      "name": "羊毛日报",
+      "slug": "deals-daily",
+      "description": "每天筛官方免费福利：入口、步骤、坑与时效写清楚"
     }
   ]
 }

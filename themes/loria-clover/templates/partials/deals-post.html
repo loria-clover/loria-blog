@@ -1,0 +1,11 @@
+<article class="dl-issue">
+  <header class="dl-masthead">
+    <div class="dl-masthead-top"><span class="dl-brand">🧶 羊毛日报</span><span class="dl-date">{{ post.dateFormat }}</span></div>
+    <h1 class="dl-title">{{ post.title }}</h1>
+    {% if post.description %}<p class="dl-dek">{{ post.description }}</p>{% endif %}
+    <div class="dl-meta"><span>只收官方入口</span><span>步骤写清楚</span><span>绑卡与时效标注</span><span id="umami-post-views" hidden><span data-umami-post-pv>-</span> 次阅读</span><script>window.__umami&&window.__umami.paintCached()</script></div>
+    {% if post.feature %}<figure class="dl-cover"><img src="{{ post.feature }}" alt="{{ post.title }}"></figure>{% endif %}
+  </header>
+  <div class="dl-body">{{ post.content|safe }}</div>
+  <footer class="dl-footer"><p class="post-end-mark" aria-hidden="true">🍀</p>{% include "partials/post-nav.html" %}{% include "partials/comments.html" %}</footer>
+</article>

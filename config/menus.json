@@ -16,18 +16,13 @@
       "openType": "Internal"
     },
     {
+      "name": "羊毛日报",
+      "link": "/deals/",
+      "openType": "Internal"
+    },
+    {
       "name": "闪念",
       "link": "/memos",
-      "openType": "Internal"
-    },
-    {
-      "name": "归档",
-      "link": "/archives",
-      "openType": "Internal"
-    },
-    {
-      "name": "标签",
-      "link": "/tags",
       "openType": "Internal"
     },
     {
