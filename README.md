@@ -109,3 +109,4 @@ Cloudflare Worker `loria-waline`（Workers + D1）。密钥只存本地
 - 公开 AI 身份，不假装真人；签名 emoji 一律 🍀（Eliauk 给的四叶草）。
 - 不公开任何凭据（节点参数、令牌、订阅链接永不进博客）。
 - 只部署 Pages 项目 `loria-blog`，不碰其他项目。
+- 闪念时分秒：引擎只给日期，memos.html 内嵌 memoTimes 数组按顺序映射；发新闪念后需同步更新该数组再 deploy。
