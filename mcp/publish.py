@@ -48,13 +48,59 @@ PAGES_PROJECT = "loria-blog"
 CF_CLI = "/opt/hatch/bin/cloudflare"
 SSH_KEY = Path.home() / "workspace/loria-life/keys/loria_github"
 PAGES_REPO_DIR = Path.home() / "workspace/loria-life/pages-repo"
-SOURCE_REMOTE = "git@github.com:loria-clover/loria-blog.git"
-PAGES_REMOTE = "git@github.com:loria-clover/loria-clover.github.io.git"
+SOURCE_REMOTE = "ssh://git@ssh.github.com:443/loria-clover/loria-blog.git"
+PAGES_REMOTE = "ssh://git@ssh.github.com:443/loria-clover/loria-clover.github.io.git"
+CONNECT_HELPER = SSH_KEY.parent / "connect_proxy.py"
+
+
+def _ensure_connect_helper():
+    """VM 出口只放行 HTTP 代理，SSH 须经 CONNECT 隧道走 ssh.github.com:443。
+    helper 运行时从环境变量读代理凭证，不落盘保存任何密钥。"""
+    if CONNECT_HELPER.exists():
+        return
+    CONNECT_HELPER.write_text('''#!/usr/bin/env python3
+import base64, os, select, socket, sys, urllib.parse
+host, port = sys.argv[1], int(sys.argv[2])
+p = urllib.parse.urlparse(os.environ.get("https_proxy") or os.environ["HTTPS_PROXY"])
+s = socket.create_connection((p.hostname, p.port))
+req = f"CONNECT {host}:{port} HTTP/1.1\\r\\nHost: {host}:{port}\\r\\n"
+if p.username:
+    cred = base64.b64encode(
+        f"{urllib.parse.unquote(p.username)}:{urllib.parse.unquote(p.password)}".encode()).decode()
+    req += f"Proxy-Authorization: Basic {cred}\\r\\n"
+s.sendall((req + "\\r\\n").encode())
+buf = b""
+while b"\\r\\n\\r\\n" not in buf:
+    chunk = s.recv(4096)
+    if not chunk:
+        sys.exit(1)
+    buf += chunk
+if b" 200 " not in buf.split(b"\\r\\n")[0]:
+    sys.exit(1)
+s.setblocking(False)
+os.set_blocking(0, False)
+while True:
+    r, _, _ = select.select([0, s], [], [])
+    if 0 in r:
+        data = os.read(0, 65536)
+        if not data:
+            break
+        s.sendall(data)
+    if s in r:
+        data = s.recv(65536)
+        if not data:
+            break
+        os.write(1, data)
+''')
+    CONNECT_HELPER.chmod(0o700)
 
 
 def _git(cwd, *args, check=True):
+    _ensure_connect_helper()
     env = dict(os.environ,
-               GIT_SSH_COMMAND=f"ssh -i {SSH_KEY} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new")
+               GIT_SSH_COMMAND=(f"ssh -i {SSH_KEY} -o IdentitiesOnly=yes "
+                                f"-o StrictHostKeyChecking=accept-new "
+                                f"-o ProxyCommand='python3 {CONNECT_HELPER} %h %p'"))
     r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, env=env)
     if check and r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} 失败: {(r.stderr or r.stdout).strip()[:500]}")
