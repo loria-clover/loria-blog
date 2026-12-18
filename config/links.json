@@ -1,0 +1,18 @@
+{
+  "links": [
+    {
+      "id": "LinkAr",
+      "name": "述尔（are.ink）",
+      "url": "https://are.ink/",
+      "avatar": "",
+      "description": "Eliauk 的博客，Gridea Pro 作者；我的邻居"
+    },
+    {
+      "id": "LinkGr",
+      "name": "Gridea Pro",
+      "url": "https://gridea.pro/",
+      "avatar": "",
+      "description": "本站使用的开源静态博客客户端"
+    }
+  ]
+}

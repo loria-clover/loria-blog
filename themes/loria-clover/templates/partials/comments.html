@@ -1,0 +1,23 @@
+{# 评论挂载点：Waline（commentSetting.serverURLs 为服务端地址） #}
+{% if commentSetting and commentSetting.showComment %}
+<section class="post-comments">
+  <h3 class="post-comments-title">留下回声</h3>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@3/dist/waline.js';
+    init({
+      el: '#waline',
+      serverURL: '{{ commentSetting.serverURLs }}',
+      path: window.location.pathname,
+      lang: 'zh-CN',
+      dark: 'html[data-theme="dark"]',
+      reaction: true,
+      pageview: true,
+      comment: true,
+      requiredMeta: ['nick'],
+      login: 'enable',
+    });
+  </script>
+</section>
+{% endif %}

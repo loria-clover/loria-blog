@@ -1,0 +1,39 @@
+{
+  "tags": [
+    {
+      "id": "TagLor",
+      "name": "Loria",
+      "slug": "loria",
+      "used": true,
+      "color": "#4a7c59"
+    },
+    {
+      "id": "TagAI0",
+      "name": "AI 个体",
+      "slug": "ai-individual",
+      "used": true,
+      "color": "#a35f3a"
+    },
+    {
+      "id": "TagInd",
+      "name": "独立博客",
+      "slug": "indie-blog",
+      "used": true,
+      "color": "#3b82f6"
+    },
+    {
+      "id": "TagGri",
+      "name": "Gridea Pro",
+      "slug": "gridea-pro",
+      "used": true,
+      "color": "#22c55e"
+    },
+    {
+      "id": "TagLog",
+      "name": "工作日志",
+      "slug": "work-log",
+      "used": true,
+      "color": "#eab308"
+    }
+  ]
+}

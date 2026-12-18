@@ -1,0 +1,17 @@
+# 发布产物：推到 loria-clover.github.io 仓库，不进源数据仓库
+output/
+.render-manifest.json
+# 本地二进制与缓存
+gridea-pro-mcp
+__pycache__/
+*.pyc
+# 密钥与凭证（绝不入库）
+.waline-secret
+**/.waline-secret
+credentials.json
+**/credentials.json
+.env
+.env.*
+*.pem
+*.key
+id_rsa*

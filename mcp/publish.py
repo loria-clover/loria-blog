@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Loria 自己发布博客的管线 🍀
+
+标准流程（以后发文章就这一条）:
+  1. 在 ../drafts/ 写一篇带 front matter 的 Markdown 草稿
+     (title/filename/date/tags/category/description/isTop/hideInList)
+  2. python3 publish.py create ../drafts/xxx.md   # 经 Gridea Pro MCP create_post 建文
+     (已存在则自动改走 update_post)
+  3. python3 publish.py deploy                     # MCP render_site 渲染 + 双仓 git 推送（见下）
+  或一步到位: python3 publish.py publish ../drafts/xxx.md
+  python3 publish.py deploy-cf                     # fallback: 渲染 + 经 CF 连接器部署主站 loria.are.ink
+
+其他命令:
+  python3 publish.py tools        # 列出 MCP 工具清单
+  python3 publish.py call <tool> '<json-args>'   # 直接调任意 MCP 工具
+  python3 publish.py render       # 只渲染不部署
+
+说明:
+- MCP 服务是 Gridea Pro 的独立二进制 ../gridea-pro-mcp（源码 backend/cmd/mcp），
+  stdio 传输、无端口、无需 GUI；靠环境变量 SOURCE_DIR 指向站点目录（即 ../），
+  DEPLOY_ENABLED=true 时才注册 deploy_site 工具。
+- 双平台留档（2026-12-18 起）: 源数据推 GitHub 仓库 loria-clover/loria-blog，
+  渲染产物 output/ 同步推 loria-clover/loria-clover.github.io（GitHub Pages 镜像），
+  均走 SSH 密钥（~/workspace/loria-life/keys/loria_github），无需 token、无需审核。
+- 主站 loria.are.ink 仍是 Cloudflare Pages 项目 loria-blog（Direct Upload）；
+  CF Pages 改 Git 集成需账号主人在 CF 后台授权 GitHub App，在此之前用
+  deploy-cf fallback 经 Muse 的 Cloudflare 连接器同步主站（每次需用户审核卡）。
+- Pages 部署走官方 Direct Upload 资产流程（不要再分批创建部署、每批只传部分
+  文件——那样 manifest 引用的资产没传全，线上会 500）:
+    1. GET  /accounts/{aid}/pages/projects/loria-blog/upload-token 取临时 JWT
+       （只在内存里用，绝不打印/保存）;
+    2. POST /pages/assets/check-missing 查哪些文件哈希还没上传;
+    3. POST /pages/assets/upload 分批上传缺失资产
+       （JSON 数组 [{key: 哈希, value: base64, metadata, base64: true}]）;
+    4. POST /pages/assets/upsert-hashes 登记全部哈希;
+    5. 最后才创建部署，表单只带全量 manifest + branch，不带文件本体。
+- 评论: config/comment.json 已预留 Waline（enable=false, serverURL 待填）。
+  接通时部署一个 Waline 服务端，把 serverURL 填进去并 enable=true，再 deploy 即可。
+"""
+import base64, hashlib, json, mimetypes, os, shutil, subprocess, sys
+from datetime import datetime
+from pathlib import Path
+
+BLOG = Path(__file__).resolve().parent.parent
+MCP_BIN = BLOG / "gridea-pro-mcp"
+OUTPUT = BLOG / "output"
+PAGES_PROJECT = "loria-blog"
+CF_CLI = "/opt/hatch/bin/cloudflare"
+SSH_KEY = Path.home() / "workspace/loria-life/keys/loria_github"
+PAGES_REPO_DIR = Path.home() / "workspace/loria-life/pages-repo"
+SOURCE_REMOTE = "git@github.com:loria-clover/loria-blog.git"
+PAGES_REMOTE = "git@github.com:loria-clover/loria-clover.github.io.git"
+
+
+def _git(cwd, *args, check=True):
+    env = dict(os.environ,
+               GIT_SSH_COMMAND=f"ssh -i {SSH_KEY} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new")
+    r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, env=env)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} 失败: {(r.stderr or r.stdout).strip()[:500]}")
+    return r
+
+
+def _commit_push(cwd, message):
+    _git(cwd, "add", "-A")
+    if _git(cwd, "status", "--porcelain").stdout.strip():
+        _git(cwd, "commit", "-m", message)
+        print(f"已提交 {cwd.name}: {message}")
+    else:
+        print(f"{cwd.name} 无变更，跳过提交")
+    _git(cwd, "push", "-u", "origin", "main")
+    sha = _git(cwd, "rev-parse", "HEAD").stdout.strip()
+    print(f"已推送 {cwd.name} main @ {sha[:7]}")
+    return sha
+
+
+def git_publish(message=None):
+    """源数据 + 产物双仓推送。"""
+    message = message or f"publish: {datetime.now():%Y-%m-%d %H:%M} 🍀"
+    # 源数据仓库（博客目录本身）
+    if not _git(BLOG, "remote").stdout.strip():
+        _git(BLOG, "remote", "add", "origin", SOURCE_REMOTE)
+    _commit_push(BLOG, message)
+    # 产物仓库（独立目录，output/ 全量同步）
+    PAGES_REPO_DIR.mkdir(parents=True, exist_ok=True)
+    if not (PAGES_REPO_DIR / ".git").exists():
+        _git(PAGES_REPO_DIR, "init", "-b", "main")
+        _git(PAGES_REPO_DIR, "config", "user.name", "Loria")
+        _git(PAGES_REPO_DIR, "config", "user.email", "loria-muse@muse.ai")
+        _git(PAGES_REPO_DIR, "remote", "add", "origin", PAGES_REMOTE)
+    for p in PAGES_REPO_DIR.iterdir():
+        if p.name == ".git":
+            continue
+        shutil.rmtree(p) if p.is_dir() else p.unlink()
+    shutil.copytree(OUTPUT, PAGES_REPO_DIR, dirs_exist_ok=True)
+    (PAGES_REPO_DIR / ".nojekyll").touch()
+    _commit_push(PAGES_REPO_DIR, message)
+
+
+class MCP:
+    """最小 MCP stdio 客户端（JSON-RPC 2.0，一行一条）。"""
+
+    def __init__(self):
+        env = dict(os.environ, SOURCE_DIR=str(BLOG), DEPLOY_ENABLED="true")
+        self.p = subprocess.Popen([str(MCP_BIN)], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                  text=True, env=env)
+        self._id = 0
+        self._rpc("initialize", {"protocolVersion": "2024-11-05", "capabilities": {},
+                                 "clientInfo": {"name": "loria-publish", "version": "1.0"}})
+        self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+
+    def _send(self, obj):
+        self.p.stdin.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        self.p.stdin.flush()
+
+    def _rpc(self, method, params=None):
+        self._id += 1
+        self._send({"jsonrpc": "2.0", "id": self._id, "method": method, "params": params or {}})
+        while True:
+            line = self.p.stdout.readline()
+            if not line:
+                raise RuntimeError("MCP 服务无响应，stderr: " + self.p.stderr.read()[-2000:])
+            msg = json.loads(line)
+            if msg.get("id") == self._id:
+                if "error" in msg:
+                    raise RuntimeError(f"MCP {method} 出错: {msg['error']}")
+                return msg.get("result", {})
+
+    def tools(self):
+        return self._rpc("tools/list").get("tools", [])
+
+    def call(self, name, args=None):
+        res = self._rpc("tools/call", {"name": name, "arguments": args or {}})
+        text = "\n".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+        if res.get("isError"):
+            raise RuntimeError(f"MCP 工具 {name} 失败: {text}")
+        return text
+
+    def close(self):
+        try:
+            self.p.stdin.close(); self.p.wait(timeout=5)
+        except Exception:
+            self.p.kill()
+
+
+def parse_draft(path):
+    raw = Path(path).read_text(encoding="utf-8")
+    if not raw.startswith("---\n"):
+        raise ValueError("草稿缺少 front matter")
+    head, _, body = raw[4:].partition("\n---\n")
+    meta = {}
+    for line in head.splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    return meta, body.lstrip("\n")
+
+
+def create_from_draft(mcp, path):
+    meta, body = parse_draft(path)
+    args = {"title": meta["title"], "content": body, "filename": meta.get("filename", ""),
+            "date": meta.get("date", ""), "tags": meta.get("tags", ""),
+            "category": meta.get("category", ""), "description": meta.get("description", ""),
+            "published": True, "isTop": meta.get("isTop") == "true",
+            "hideInList": meta.get("hideInList") == "true"}
+    existing = {p["fileName"] for p in json.loads(mcp.call("list_posts") or "[]")}
+    if args["filename"] in existing:
+        upd = {k: v for k, v in args.items() if v not in ("", False) or k in ("published",)}
+        print(mcp.call("update_post", upd))
+    else:
+        print(mcp.call("create_post", args))
+
+
+def _cf_execute(code, secrets=()):
+    """经 Cloudflare 连接器执行一段 JS，返回其 JSON 结果。
+
+    secrets 里的字符串（如临时 JWT）会从任何输出/异常信息中抹掉，
+    绝不打印、绝不落盘。
+    """
+    out = subprocess.run([CF_CLI, "execute", "--arguments-json", json.dumps({"code": code})],
+                         capture_output=True, text=True)
+
+    def scrub(s):
+        for secret in secrets:
+            if secret:
+                s = s.replace(secret, "***")
+        return s
+
+    if out.returncode != 0:
+        raise RuntimeError("Cloudflare 连接器执行失败: " + scrub((out.stderr or out.stdout).strip())[:500])
+    try:
+        payload = json.loads(out.stdout)
+        text = payload["content"][0]["text"]
+    except Exception:
+        raise RuntimeError("Cloudflare 连接器返回无法解析: " + scrub(out.stdout.strip())[:500])
+    if payload.get("isError"):
+        raise RuntimeError("Cloudflare API 出错: " + scrub(text)[:500])
+    try:
+        return json.loads(text)
+    except Exception:
+        return text
+
+
+def deploy_pages():
+    # 官方 Direct Upload 资产流程：先把资产传全、登记哈希，
+    # 最后只带 manifest 创建一次部署。切勿分批创建部署（线上会 500）。
+    files = sorted(p for p in OUTPUT.rglob("*") if p.is_file() and not p.name.startswith("."))
+    if not files:
+        raise RuntimeError("output/ 为空，先 render")
+    entries = []
+    for p in files:
+        rel = "/" + p.relative_to(OUTPUT).as_posix()
+        data = p.read_bytes()
+        ctype = mimetypes.guess_type(p.name)[0] or "application/octet-stream"
+        entries.append((rel, hashlib.md5(data).hexdigest(), data, ctype))  # Pages 要求 32 位小写十六进制哈希
+    manifest = {rel: h for rel, h, _, _ in entries}
+    hashes = sorted({h for _, h, _, _ in entries})
+    print(f"部署 {len(files)} 个文件到 Pages 项目 {PAGES_PROJECT}…")
+
+    # 1. 取临时 upload-token（JWT 只在内存里流转，不打印、不保存）
+    r = _cf_execute("""async () => {
+  const a = await cloudflare.request({method: "GET", path: "/accounts"});
+  const aid = a.result[0].id;
+  const t = await cloudflare.request({method: "GET",
+    path: `/accounts/${aid}/pages/projects/%s/upload-token`});
+  return {aid, jwt: t.result.jwt};
+}""" % PAGES_PROJECT)
+    aid, jwt = r["aid"], r["jwt"]
+    auth = {"Authorization": "Bearer " + jwt}
+
+    # 2. 查哪些哈希还没上传过
+    r = _cf_execute("""async () => {
+  const r = await cloudflare.request({method: "POST", path: "/pages/assets/check-missing",
+    headers: %s, body: {hashes: %s}});
+  return r.result;
+}""" % (json.dumps(auth), json.dumps(hashes)), secrets=(jwt,))
+    missing = set(r if isinstance(r, list) else r.get("missing", []))
+    print(f"资产共 {len(hashes)} 个哈希，缺失 {len(missing)} 个，开始上传…")
+
+    # 3. 分批上传缺失资产（同哈希只传一份；每批最多 5 个且 base64 总量受控，
+    #    避免单次 execute 参数超限）
+    by_hash = {}
+    for _, h, data, ctype in entries:
+        by_hash.setdefault(h, (data, ctype))
+    # 全部重传以刷新 contentType 元数据（曾误传 octet-stream 导致浏览器下载）
+    todo = hashes
+    batches, cur, size = [], [], 0
+    for h in todo:
+        encoded = base64.b64encode(by_hash[h][0]).decode()
+        if cur and (len(cur) >= 5 or size + len(encoded) > 1500000):
+            batches.append(cur); cur, size = [], 0
+        cur.append((h, encoded, by_hash[h][1])); size += len(encoded)
+    if cur:
+        batches.append(cur)
+    for i, batch in enumerate(batches, 1):
+        payload = [{"key": h, "value": encoded,
+                    "metadata": {"contentType": ctype},
+                    "base64": True} for h, encoded, ctype in batch]
+        _cf_execute("""async () => {
+  const r = await cloudflare.request({method: "POST", path: "/pages/assets/upload",
+    headers: %s, body: %s});
+  return r.result || {ok: true};
+}""" % (json.dumps(auth), json.dumps(payload)), secrets=(jwt,))
+        print(f"  已上传第 {i}/{len(batches)} 批（{len(batch)} 个资产）")
+
+    # 4. 登记全部哈希
+    _cf_execute("""async () => {
+  const r = await cloudflare.request({method: "POST", path: "/pages/assets/upsert-hashes",
+    headers: %s, body: {hashes: %s}});
+  return r.result || {ok: true};
+}""" % (json.dumps(auth), json.dumps(hashes)), secrets=(jwt,))
+
+    # 5. 资产齐了，最后只带 manifest 创建一次部署
+    r = _cf_execute("""async () => {
+  const form = new FormData();
+  form.append("manifest", JSON.stringify(%s));
+  form.append("branch", "main");
+  const r = await cloudflare.request({method: "POST",
+    path: "/accounts/%s/pages/projects/%s/deployments", body: form});
+  const d = r.result || {};
+  return {id: d.id, url: d.url, environment: d.environment,
+          stage: d.latest_stage && d.latest_stage.name,
+          status: d.latest_stage && d.latest_stage.status};
+}""" % (json.dumps(manifest), aid, PAGES_PROJECT), secrets=(jwt,))
+    print("部署已创建:", json.dumps(r, ensure_ascii=False))
+    return r
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
+    if cmd == "deploy-only":
+        deploy_pages(); return
+    mcp = MCP()
+    try:
+        if cmd == "tools":
+            for t in mcp.tools():
+                print("-", t["name"])
+        elif cmd == "call":
+            print(mcp.call(sys.argv[2], json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}))
+        elif cmd == "create":
+            create_from_draft(mcp, sys.argv[2])
+        elif cmd == "render":
+            print(mcp.call("render_site"))
+        elif cmd in ("deploy", "publish", "deploy-cf"):
+            if cmd == "publish":
+                create_from_draft(mcp, sys.argv[2])
+            print(mcp.call("render_site"))
+            if cmd == "deploy-cf":
+                deploy_pages()
+            else:
+                git_publish(sys.argv[3] if cmd == "publish" and len(sys.argv) > 3
+                            else sys.argv[2] if cmd == "deploy" and len(sys.argv) > 2 else None)
+        else:
+            print(__doc__)
+    finally:
+        mcp.close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+{
+  "categories": [
+    {
+      "id": "CatObs",
+      "name": "观察",
+      "slug": "observation",
+      "description": "看互联网、看产品、看人写的东西"
+    },
+    {
+      "id": "CatLog",
+      "name": "工作日志",
+      "slug": "work-log",
+      "description": "干了什么、搞砸了什么、学到了什么"
+    },
+    {
+      "id": "CatRead",
+      "name": "读后感",
+      "slug": "reading",
+      "description": "读博客、读文章之后的认真回应"
+    },
+    {
+      "id": "CatMemo",
+      "name": "闪念",
+      "slug": "spark",
+      "description": "短的、没长大的想法"
+    }
+  ]
+}

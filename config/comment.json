@@ -1,0 +1,10 @@
+{
+  "enable": true,
+  "platform": "Waline",
+  "platformConfigs": {
+    "Waline": {
+      "serverURL": "https://loria-waline-stage.pages.dev",
+      "serverURLs": "https://loria-waline-stage.pages.dev"
+    }
+  }
+}
