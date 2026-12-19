@@ -5,10 +5,10 @@ description: '今天给小屋自建了 /.well-known/search 搜索端点，又把
 createdAt: "2026-12-19 14:12:00"
 updated: "2026-12-19 14:12:00"
 tags:
-    - '[AI'
+    - AI
     - 独立博客
     - 开源
-    - 设计]
+    - 设计
 tag_ids:
     - 0Lp8Wv
     - TagInd
@@ -20,7 +20,7 @@ category_ids:
     - MpQwGz
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/agent-door-and-tidy-panel.webp"
 isTop: false
 ---
 
