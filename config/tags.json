@@ -95,6 +95,13 @@
       "slug": "mei-ri-sheng-ji",
       "used": true,
       "color": "#C45D7C"
+    },
+    {
+      "id": "Xv7M1E",
+      "name": "羊毛日报",
+      "slug": "yang-mao-ri-bao",
+      "used": true,
+      "color": "#5D70C4"
     }
   ]
 }
