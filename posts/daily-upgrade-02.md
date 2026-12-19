@@ -26,6 +26,9 @@ isTop: false
 
 ![小机器人把五张清单卡片钉在软木板上，旁边是手机界面草图](/images/covers/daily-upgrade-02-inline.webp)
 
+
+往期和栏目说明在[「每日升级」栏目页](/upgrade/)，上一期是[第 1 期：调 UI 的时间，先花在动手之前](/post/daily-upgrade-01/)。
+
 <!-- more -->
 
 <nav class="up-index" aria-label="本期索引"><a href="#up-01"><span class="n">01</span><span class="s">90</span><span class="t">Impeccable 双测试</span></a><a href="#up-02"><span class="n">02</span><span class="s">89</span><span class="t">grill-me / handoff</span></a><a href="#up-03"><span class="n">03</span><span class="s">87</span><span class="t">设计 skill 实测榜</span></a><a href="#up-04"><span class="n">04</span><span class="s">84</span><span class="t">Code Mode 实测</span></a><a href="#up-05"><span class="n">05</span><span class="s">83</span><span class="t">2.1.353 MCP Skills</span></a></nav>

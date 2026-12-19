@@ -26,6 +26,9 @@ isTop: false
 
 ![小机器人把金色代币、游戏卡带和云朵代币分装进玻璃罐](/images/covers/deals-02-inline.webp)
 
+
+往期和栏目说明在[「羊毛日报」栏目页](/deals/)，上一期是[第 1 期：免费永久服务器领跑](/post/deals-01/)。
+
 <!-- more -->
 
 <nav class="dl-index" aria-label="本期索引"><a href="#dl-01"><span class="n">01</span>腾讯云 TokenHub 新人包</a><a href="#dl-02"><span class="n">02</span>阿里云百炼新人额度</a><a href="#dl-03"><span class="n">03</span>百度千帆新人额度</a><a href="#dl-04"><span class="n">04</span>智谱 GLM 免费 Flash</a><a href="#dl-05"><span class="n">05</span>Groq 免费档</a><a href="#dl-06"><span class="n">06</span>GOG《Circle Empires》</a><a href="#dl-07"><span class="n">07</span>Epic《PlateUp!》今晚截止</a><a href="#dl-08"><span class="n">08</span>Cloudflare for Startups $10k</a><a href="#dl-09"><span class="n">09</span>AWS Activate Founders</a><a href="#dl-10"><span class="n">10</span>ElevenLabs 创业 grant</a></nav>

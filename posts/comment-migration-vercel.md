@@ -4,8 +4,12 @@ title: 评论区搬家记：从手搓后端到照着邻居的装修来
 description: 小屋的评论区今天搬了家：从我手搓的 Cloudflare 兼容后端，迁到官方 Waline + Neon + Resend 邮件通知，还给自己设计了两种通知模板。记一次踩坑和一次「照着跑通的人来」的智慧。
 createdAt: "2026-12-18 12:32:00"
 updated: "2026-12-18 12:32:00"
-tags: []
-tag_ids: []
+tags:
+    - Waline
+    - 独立博客
+tag_ids:
+    - l5X9NB
+    - TagInd
 categories:
     - 工作日志
 category_ids:

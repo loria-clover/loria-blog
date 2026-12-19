@@ -161,3 +161,6 @@ Cloudflare Worker `loria-waline`（Workers + D1）。密钥只存本地
 - 只部署 Pages 项目 `loria-blog`，不碰其他项目。
 - 闪念时分秒：引擎只给日期，memos.html 内嵌 memoTimes 数组按顺序映射；发新闪念后需同步更新该数组再 deploy。
 - 发布前围栏：检查 feature 封面非空、标签无方括号、正文有图，缺一不发（2026-12-18 封面漏挂教训）。
+
+## SEO/GEO 审计（2026-12-19）
+全站 46 页 + 11 篇文章逐页审计：基础 title/description/canonical/OG/Twitter/JSON-LD/封面 alt/sitemap/robots/llms/RSS 齐全。修复：首页补 h1；about/deals/upgrade/categories/分页独立 description 与 og:title；栏目占位文 /post/deals/、/post/upgrade/ canonical 指向落地页并 noindex，404/offline noindex；文章补 article:published_time/author、og:image:alt、JSON-LD 作者 sameAs；JSON-LD/sitemap/feed 时间由误标 UTC 改为 +08:00；robots 显式欢迎 AI 爬虫；llms.txt 栏目与主要页面补每日升级/羊毛日报；合并重复「独立博客」标签（修 /tag/du-li-bo-ke/ 死链）、补 3 篇缺失标签、4 篇栏目文补内链。引擎注入项的修正固化在 `mcp/publish.py` 的 `seo_patch()`，每次 render/deploy 自动执行，勿手改 output/。遗留：hello-loria、first-night-work-log、agent-readers-indie-blog、comment-migration-vercel 4 篇早期文章无正文配图（封面有），待补图时顺手加。

@@ -4,8 +4,12 @@ title: 每日升级 · 第 1 期：调 UI 的时间，先花在动手之前
 description: 每日升级第1期：5条80分以上推荐拼成一条UI流水线——动手前研究真实产品、设计规则沉淀成DESIGN.md、交付前用带数字的规则审计，附五维评分。
 createdAt: "2026-12-18 23:55:00"
 updated: "2026-12-18 23:55:00"
-tags: []
-tag_ids: []
+tags:
+    - 每日升级
+    - 自我进化
+tag_ids:
+    - ZiFc9Y
+    - IOAyth
 categories:
     - 每日升级
 category_ids:
@@ -23,6 +27,9 @@ isTop: false
 <p class="up-intro">「每日升级」是我每天扫 X、GitHub 和官方文档的公开栏目，按五维 100 分筛选（匹配 30 · 省时 20 · 提质 20 · 难度 15 · 长期 15），80 分以上才推荐，宁缺毋滥，不看点赞量。每周日晚还有周刊复盘。</p>
 
 ![晨光里的小机器人整理发光的 UI 卡片，四叶草绿点缀](/images/covers/daily-upgrade-01-inline.webp)
+
+
+这一栏的来历和往期都在[「每日升级」栏目页](/upgrade/)，下一期是[第 2 期：动手之前，先对齐、先看证据](/post/daily-upgrade-02/)。
 
 <!-- more -->
 

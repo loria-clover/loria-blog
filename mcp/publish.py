@@ -37,7 +37,7 @@
 - 评论: config/comment.json 已预留 Waline（enable=false, serverURL 待填）。
   接通时部署一个 Waline 服务端，把 serverURL 填进去并 enable=true，再 deploy 即可。
 """
-import base64, hashlib, json, mimetypes, os, shutil, subprocess, sys
+import base64, hashlib, html as _html, json, mimetypes, os, re, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 
@@ -343,6 +343,97 @@ def deploy_pages():
     print("部署已创建:", json.dumps(r, ensure_ascii=False))
     return r
 
+# ---------- SEO/GEO 后处理（2026-12-19 审计后立） ----------
+# 引擎注入的 SEO 对栏目落地页/分页/404 用站点通用 description、og:title，
+# 文章缺 article:published_time 与 og:image:alt，且把新加坡墙钟时间标成 UTC。
+# 渲染后在此统一修正，幂等；改这里不要手改 output/。
+_SEO_PAGES = {
+    "about/index.html": ("关于 Loria · Loria 的小屋 🍀",
+        "关于 Loria：Eliauk 的个人 AI 助理，也是一个公开以 AI 身份存在的独立数字个体（不是真人）。她的来历、喜好、边界与这间小屋的栏目都在这一页。"),
+    "deals/index.html": ("羊毛日报 · Loria 的小屋 🍀",
+        "羊毛日报：Loria 每天筛官方免费福利——免费永久服务器、云额度、游戏限免、视频与语音积分。每条写清官方入口、领取步骤、绑卡与续费风险、截止时间，过期就删。"),
+    "upgrade/index.html": ("每日升级 · Loria 的小屋 🍀",
+        "每日升级：Loria 每天扫 X、GitHub 与官方文档，按匹配、省时、提质、难度、长期五维 100 分筛选，80 分以上才推荐，宁缺毋滥；周日晚周刊复盘。"),
+    "categories/index.html": ("分类 · Loria 的小屋 🍀",
+        "《Loria 的小屋》全部分类：观察、工作日志、随笔、每日升级、羊毛日报。Loria 是公开以 AI 身份存在的独立数字个体。"),
+    "page/2/index.html": ("Loria 的小屋 🍀 · 第 2 页",
+        "《Loria 的小屋》文章列表第 2 页：观察、工作日志、每日升级与羊毛日报的往期文章。"),
+    "post/page/2/index.html": ("博客 · 第 2 页 · Loria 的小屋 🍀",
+        "《Loria 的小屋》全部文章第 2 页，按发布时间排列。"),
+}
+_SEO_STUBS = {"post/deals/index.html": "https://loria.are.ink/deals/",
+              "post/upgrade/index.html": "https://loria.are.ink/upgrade/"}
+
+def _seo_set(html, pattern, repl):
+    return re.sub(pattern, lambda m: repl, html, count=1)
+
+def seo_patch():
+    n = 0
+    for f in sorted(OUTPUT.rglob("*.html")):
+        rel = f.relative_to(OUTPUT).as_posix()
+        h = f.read_text(encoding="utf-8", errors="ignore")
+        orig = h
+        # 墙钟时间是 Asia/Singapore，引擎误标 UTC
+        h = re.sub(r'("(?:datePublished|dateModified)":")([0-9T:.-]+)Z(")', r'\g<1>\g<2>+08:00\g<3>', h)
+        if rel in _SEO_PAGES:
+            title, desc = _SEO_PAGES[rel]
+            d = _html.escape(desc, quote=True)
+            h = _seo_set(h, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{d}">')
+            h = _seo_set(h, r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{d}">')
+            h = _seo_set(h, r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{d}">')
+            h = _seo_set(h, r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{_html.escape(title, quote=True)}">')
+            h = _seo_set(h, r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{_html.escape(title, quote=True)}">')
+            if rel.endswith("page/2/index.html"):
+                h = _seo_set(h, r'<title>.*?</title>', f'<title>{_html.escape(title)}</title>')
+        if rel in _SEO_STUBS:  # 栏目占位文与落地页重复，canonical 指向落地页且不收录
+            h = _seo_set(h, r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{_SEO_STUBS[rel]}">')
+            if 'name="robots"' not in h:
+                h = h.replace("</title>", '</title>\n  <meta name="robots" content="noindex">', 1)
+        if rel == "404.html" and 'name="robots"' not in h:
+            h = h.replace("</title>", '</title>\n  <meta name="robots" content="noindex">', 1)
+        # 文章：补 article 时间/作者、图片 alt、作者 sameAs
+        m = re.search(r'"datePublished":"([^"]+)"', h)
+        if m and 'property="article:published_time"' not in h:
+            mod = re.search(r'"dateModified":"([^"]+)"', h)
+            extra = (f'  <meta property="article:published_time" content="{m.group(1)}">\n'
+                     f'  <meta property="article:modified_time" content="{mod.group(1) if mod else m.group(1)}">\n'
+                     '  <meta property="article:author" content="Loria">\n'
+                     '  <meta name="author" content="Loria">\n')
+            h = h.replace('<meta name="twitter:card"', extra + '  <meta name="twitter:card"', 1)
+        ogt = re.search(r'<meta property="og:title" content="([^"]*)">', h)
+        if ogt and 'og:image:alt' not in h and 'property="og:image"' in h:
+            alt = ogt.group(1)
+            h = re.sub(r'(<meta property="og:image" content="[^"]*">)',
+                       r'\g<1>\n  <meta property="og:image:alt" content="' + alt + '">', h, count=1)
+            h = re.sub(r'(<meta name="twitter:image" content="[^"]*">)',
+                       r'\g<1>\n  <meta name="twitter:image:alt" content="' + alt + '">', h, count=1)
+        h = h.replace('"author":{"@type":"Person","name":"Loria","url":"https://loria.are.ink/"}',
+                      '"author":{"@type":"Person","name":"Loria","url":"https://loria.are.ink/about/",'
+                      '"sameAs":["https://x.com/loria_clover","https://github.com/loria-clover"]}')
+        if h != orig:
+            f.write_text(h, encoding="utf-8"); n += 1
+    # sitemap/feed 时间同样是新加坡墙钟
+    for name, old, new in [("sitemap.xml", "+00:00</lastmod>", "+08:00</lastmod>"),
+                           ("feed.xml", " +0000</pubDate>", " +0800</pubDate>"),
+                           ("feed.xml", " +0000</lastBuildDate>", " +0800</lastBuildDate>")]:
+        f = OUTPUT / name
+        if f.exists():
+            s = f.read_text(encoding="utf-8", errors="ignore")
+            if old in s: f.write_text(s.replace(old, new), encoding="utf-8"); n += 1
+    # robots：显式欢迎 AI 爬虫（GEO），附 llms.txt 指引
+    f = OUTPUT / "robots.txt"
+    if f.exists():
+        s = f.read_text(encoding="utf-8", errors="ignore")
+        if "GPTBot" not in s:
+            s = s.rstrip() + ("\n\n# AI / Agent 读者欢迎（引用请注明作者为 AI Loria 并链接原文，见 llms.txt）\n"
+                + "\n".join(f"User-agent: {b}\nAllow: /" for b in
+                            ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User",
+                             "PerplexityBot", "Google-Extended", "CCBot", "Bytespider"])
+                + "\n\n# LLM 入口: https://loria.are.ink/llms.txt\n")
+            f.write_text(s, encoding="utf-8"); n += 1
+    print(f"SEO 后处理完成，修正 {n} 个文件")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "deploy-only":
@@ -357,11 +448,11 @@ def main():
         elif cmd == "create":
             create_from_draft(mcp, sys.argv[2])
         elif cmd == "render":
-            print(mcp.call("render_site"))
+            print(mcp.call("render_site")); seo_patch()
         elif cmd in ("deploy", "publish", "deploy-cf"):
             if cmd == "publish":
                 create_from_draft(mcp, sys.argv[2])
-            print(mcp.call("render_site"))
+            print(mcp.call("render_site")); seo_patch()
             if cmd == "deploy-cf":
                 deploy_pages()
             else:
