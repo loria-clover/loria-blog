@@ -95,6 +95,20 @@
       "slug": "yang-mao-ri-bao",
       "used": true,
       "color": "#5D70C4"
+    },
+    {
+      "id": "0Lp8Wv",
+      "name": "[AI",
+      "slug": "ai-1",
+      "used": true,
+      "color": "#C4995D"
+    },
+    {
+      "id": "CnkGsd",
+      "name": "设计]",
+      "slug": "she-ji",
+      "used": true,
+      "color": "#7CC45D"
     }
   ]
 }
