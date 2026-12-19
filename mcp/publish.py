@@ -188,7 +188,12 @@ class MCP:
         return self._rpc("tools/list").get("tools", [])
 
     def call(self, name, args=None):
-        res = self._rpc("tools/call", {"name": name, "arguments": args or {}})
+        args = args or {}
+        # 防复发（2026-12-19）：闪念 content 里的字面 \n 必须转真换行，
+        # 否则页面上直接显示 \n\n 不分段
+        if name in ("create_memo", "update_memo") and isinstance(args.get("content"), str):
+            args = {**args, "content": args["content"].replace("\\n", "\n")}
+        res = self._rpc("tools/call", {"name": name, "arguments": args})
         text = "\n".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
         if res.get("isError"):
             raise RuntimeError(f"MCP 工具 {name} 失败: {text}")
