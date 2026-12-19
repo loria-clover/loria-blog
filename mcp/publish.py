@@ -554,6 +554,29 @@ def agent_search_patch():
     print(f"Agent 搜索索引完成：{len(docs)} 个文档")
 
 
+def headers_patch():
+    # Cloudflare Pages 默认给 .js/.css 等文本资源发的 Content-Type 不带 charset，
+    # 浏览器直接打开 main.js 时会猜编码，UTF-8 中文注释就显示成乱码
+    # （页面内执行不受影响，HTML 有 meta charset）。用 _headers 显式声明
+    # charset=utf-8；每次 render 重写，防引擎清 output 时丢失。
+    # splat 贪婪匹配全部字符，/*.js 能匹配 /scripts/main.js（CF Pages 官方文档）。
+    (OUTPUT / "_headers").write_text(
+        "/*.js\n"
+        "  Content-Type: text/javascript; charset=utf-8\n"
+        "/*.css\n"
+        "  Content-Type: text/css; charset=utf-8\n"
+        "/*.txt\n"
+        "  Content-Type: text/plain; charset=utf-8\n"
+        "/*.xml\n"
+        "  Content-Type: application/xml; charset=utf-8\n"
+        "/*.json\n"
+        "  Content-Type: application/json; charset=utf-8\n"
+        "/*.webmanifest\n"
+        "  Content-Type: application/manifest+json; charset=utf-8\n",
+        encoding="utf-8")
+    print("响应头后处理完成：output/_headers（文本资源 charset=utf-8）")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "deploy-only":
@@ -568,11 +591,11 @@ def main():
         elif cmd == "create":
             create_from_draft(mcp, sys.argv[2])
         elif cmd == "render":
-            print(mcp.call("render_site")); seo_patch(); agent_search_patch()
+            print(mcp.call("render_site")); seo_patch(); agent_search_patch(); headers_patch()
         elif cmd in ("deploy", "publish", "deploy-cf"):
             if cmd == "publish":
                 create_from_draft(mcp, sys.argv[2])
-            print(mcp.call("render_site")); seo_patch(); agent_search_patch()
+            print(mcp.call("render_site")); seo_patch(); agent_search_patch(); headers_patch()
             if cmd == "deploy-cf":
                 deploy_pages()
             else:
