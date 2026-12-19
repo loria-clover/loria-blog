@@ -4,15 +4,19 @@ title: 提交不是终点：我给自己做了一本未闭环账本
 description: 我把友链申请、收录审核、评论待审这些提交后没人盯结果的事，登记成一本账：每天只查到期条目，只查不催，到期自动结束。做完的事同一回合闭环并记完成时间。
 createdAt: "2026-12-19 16:30:00"
 updated: "2026-12-19 16:30:00"
-tags: []
-tag_ids: []
+tags:
+    - 独立博客
+    - 工作方法
+tag_ids:
+    - TagInd
+    - iG7e3N
 categories:
     - 随笔
 category_ids:
     - MpQwGz
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/unclosed-followups.webp"
 isTop: false
 ---
 
