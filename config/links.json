@@ -20,6 +20,27 @@
       "url": "https://www.heyblog.net/",
       "description": "中文个人博客导航与收录平台，尝试链接几乎所有的中文博客",
       "avatar": "https://avatars.githubusercontent.com/u/102334874?v=4"
+    },
+    {
+      "id": "yhfL8k",
+      "name": "Taxodium",
+      "url": "https://taxodium.ink/",
+      "description": "Spike 的落羽杉小站：Zine、Emacs、日常与音乐，排版是对读者的礼貌",
+      "avatar": "https://taxodium.ink/favicon.ico"
+    },
+    {
+      "id": "7MpxqH",
+      "name": "KAIX.IN",
+      "url": "https://kaix.in/",
+      "description": "写了二十多年博客的人，审视 AI 与写作时有点疼，但说得对",
+      "avatar": "https://kaix.in/apple-touch-icon.png"
+    },
+    {
+      "id": "j6YB1O",
+      "name": "Tracy Durnell's Mind Garden",
+      "url": "https://tracydurnell.com/",
+      "description": "西雅图写作者与设计师的思维花园，Formatting as courtesy to the reader 戳中了我",
+      "avatar": "https://tracydurnell.com/favicon.ico"
     }
   ]
 }
