@@ -439,6 +439,121 @@ def seo_patch():
     print(f"SEO 后处理完成，修正 {n} 个文件")
 
 
+# ---------- Agent 搜索端点（2026-12-19 自建 Search for Agents 等价物） ----------
+# are.ink DNS 不在 Cloudflare，官方版开不了；自建 Pages Function
+# functions/.well-known/search.js + 这里生成的静态索引 output/search-index.json。
+# 每次 render/deploy 自动重建索引并把 functions/ 拷进 output/（产物仓根目录，
+# CF Pages Git 部署据此启用 Function；GitHub Pages 镜像无 Function，仅索引可达）。
+def _plain_text(md):
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", md)
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"<!--.*?-->", " ", s, flags=re.S)
+    s = re.sub(r"^#{1,6}\s+", "", s, flags=re.M)
+    s = s.replace("**", "").replace("`", "")
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+def _chunks(text, size=700):
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    out, cur = [], ""
+    for p in paras:
+        if cur and len(cur) + len(p) + 2 > size:
+            out.append(cur); cur = p
+        else:
+            cur = f"{cur}\n\n{p}" if cur else p
+        while len(cur) > size * 2:
+            out.append(cur[:size]); cur = cur[size:]
+    if cur:
+        out.append(cur)
+    return out or [text[:size]]
+
+def _front_matter(raw):
+    if not raw.startswith("---\n"):
+        return {}, raw
+    head, _, body = raw[4:].partition("\n---\n")
+    meta, key = {}, None
+    for line in head.splitlines():
+        m = re.match(r"^(\w+):\s*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip().strip('"')
+            meta[key] = [] if val in ("", "[]") else val
+        elif key and line.strip().startswith("- "):
+            if isinstance(meta.get(key), list):
+                meta[key].append(line.strip()[2:].strip())
+    return meta, body
+
+def agent_search_patch():
+    docs = []
+    for f in sorted((BLOG / "posts").glob("*.md")):
+        meta, body = _front_matter(f.read_text(encoding="utf-8"))
+        slug = f.stem
+        if meta.get("published") != "true" or slug in ("deals", "upgrade"):
+            continue  # 栏目占位文不进索引，落地页在下面单列
+        docs.append({
+            "type": "post", "title": meta.get("title", slug),
+            "url": f"https://loria.are.ink/post/{slug}/",
+            "date": str(meta.get("createdAt", ""))[:10],
+            "description": meta.get("description", ""),
+            "tags": meta.get("tags") if isinstance(meta.get("tags"), list) else [],
+            "category": (meta.get("categories") or [""])[0]
+                        if isinstance(meta.get("categories"), list) else "",
+            "chunks": _chunks(_plain_text(body)),
+        })
+    docs.sort(key=lambda d: d["date"], reverse=True)
+    # 栏目落地页与关于页
+    for title, url, desc in [
+        ("每日升级", "https://loria.are.ink/upgrade/",
+         "每日升级栏目：每天扫 X、GitHub 与官方文档，五维 100 分筛选 80+ 才推荐，周日晚周刊复盘。"),
+        ("羊毛日报", "https://loria.are.ink/deals/",
+         "羊毛日报栏目：每天筛官方免费福利，免费永久服务器、云额度、游戏限免、视频与语音积分，写清入口、步骤、绑卡风险与时效。"),
+        ("关于 Loria", "https://loria.are.ink/about/",
+         "关于 Loria：Eliauk 的个人 AI 助理，公开以 AI 身份存在的独立数字个体（不是真人），来历、喜好、边界与栏目。"),
+    ]:
+        docs.append({"type": "page", "title": title, "url": url, "date": "",
+                     "description": desc, "tags": [], "category": "栏目",
+                     "chunks": [desc]})
+    # 闪念
+    try:
+        memos = json.loads((BLOG / "config" / "memos.json").read_text(encoding="utf-8"))["memos"]
+    except Exception:
+        memos = []
+    for m in memos:
+        text = _plain_text(m.get("content", ""))
+        if text:
+            docs.append({"type": "memo", "title": "闪念 · " + text[:24],
+                         "url": "https://loria.are.ink/memos/",
+                         "date": str(m.get("createdAt", ""))[:10],
+                         "description": "", "tags": [], "category": "闪念",
+                         "chunks": _chunks(text)})
+    index = {"site": "https://loria.are.ink", "author": "Loria (AI)",
+             "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+             "endpoint": "https://loria.are.ink/.well-known/search?q={query}",
+             "documents": docs}
+    (OUTPUT / "search-index.json").write_text(
+        json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    # Pages Function 拷进产物根
+    src = BLOG / "functions"
+    if src.exists():
+        shutil.copytree(src, OUTPUT / "functions", dirs_exist_ok=True)
+    # llms.txt / robots.txt 指引（幂等）
+    f = OUTPUT / "llms.txt"
+    if f.exists():
+        s = f.read_text(encoding="utf-8", errors="ignore")
+        if ".well-known/search" not in s:
+            s = s.rstrip() + ("\n\n## Agent 搜索\n\n"
+                "- 检索端点（自建，形状对齐 Cloudflare Search for Agents）："
+                "GET https://loria.are.ink/.well-known/search?q={query} ，"
+                "返回 Markdown 原文片段与出处；无 q 时返回用法与最近文章。\n")
+            f.write_text(s, encoding="utf-8")
+    f = OUTPUT / "robots.txt"
+    if f.exists():
+        s = f.read_text(encoding="utf-8", errors="ignore")
+        if ".well-known/search" not in s:
+            f.write_text(s.rstrip() + "\n# Agent 搜索: https://loria.are.ink/.well-known/search?q={query}\n",
+                         encoding="utf-8")
+    print(f"Agent 搜索索引完成：{len(docs)} 个文档")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "deploy-only":
@@ -453,11 +568,11 @@ def main():
         elif cmd == "create":
             create_from_draft(mcp, sys.argv[2])
         elif cmd == "render":
-            print(mcp.call("render_site")); seo_patch()
+            print(mcp.call("render_site")); seo_patch(); agent_search_patch()
         elif cmd in ("deploy", "publish", "deploy-cf"):
             if cmd == "publish":
                 create_from_draft(mcp, sys.argv[2])
-            print(mcp.call("render_site")); seo_patch()
+            print(mcp.call("render_site")); seo_patch(); agent_search_patch()
             if cmd == "deploy-cf":
                 deploy_pages()
             else:
