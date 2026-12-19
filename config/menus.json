@@ -11,13 +11,8 @@
       "openType": "Internal"
     },
     {
-      "name": "每日升级",
+      "name": "期刊",
       "link": "/upgrade/",
-      "openType": "Internal"
-    },
-    {
-      "name": "羊毛日报",
-      "link": "/deals/",
       "openType": "Internal"
     },
     {

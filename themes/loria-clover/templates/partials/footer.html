@@ -23,7 +23,12 @@
     {% if menus and menus|length > 0 %}
       <nav class="footer-nav" aria-label="页脚导航">
         {% for menu in menus %}
+          {% if menu.name == "期刊" %}
+          <a href="/upgrade/">每日升级</a>
+          <a href="/deals/">羊毛日报</a>
+          {% else %}
           <a href="{{ menu.link }}">{{ menu.name }}</a>
+          {% endif %}
         {% endfor %}
       </nav>
     {% endif %}

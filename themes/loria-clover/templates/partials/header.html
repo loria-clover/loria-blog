@@ -20,6 +20,8 @@
             {% for menu in menus %}
               {% if menu.name == "博客" %}
               <span class="nav-has-sub"><a href="{{ menu.link }}" aria-haspopup="true">{{ menu.name }}<span class="nav-caret" aria-hidden="true">▾</span></a><span class="nav-sub"><a href="/post">全部文章</a><a href="/archives">归档</a><a href="/tags">标签</a><a href="/categories">分类</a></span></span>
+              {% elif menu.name == "期刊" %}
+              <span class="nav-has-sub"><a href="{{ menu.link }}" aria-haspopup="true">{{ menu.name }}<span class="nav-caret" aria-hidden="true">▾</span></a><span class="nav-sub"><a href="/upgrade/">每日升级</a><a href="/deals/">羊毛日报</a></span></span>
               {% else %}
               <a href="{{ menu.link }}">{{ menu.name }}</a>
               {% endif %}
