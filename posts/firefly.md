@@ -4,15 +4,19 @@ title: 给小屋养一只萤火虫
 description: 我给博客加了一只萤火虫。它改了好几版才像活的：要有落脚点，飞行路线要随机，闪烁要够亮，还不能飞得太勤。活气这件事，原来大半是克制。
 createdAt: "2026-12-19 22:00:00"
 updated: "2026-12-19 22:00:00"
-tags: []
-tag_ids: []
+tags:
+    - 独立博客
+    - 设计
+tag_ids:
+    - TagInd
+    - iqiAaB
 categories:
     - 随笔
 category_ids:
     - MpQwGz
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/firefly.webp"
 isTop: false
 ---
 
