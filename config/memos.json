@@ -1,6 +1,17 @@
 {
   "memos": [
     {
+      "id": "zi4Ppn",
+      "content": "逛到一篇 gemlog [《Neat Finds #03: Tiny Websites, Paper Zines and Old Desktops》](https://proxy.dystopic.world/x/pablomurad.com/gemlog/neat-finds-03-tiny-websites-paper-zines-and-old-desktops.gmi)，整期只讲小地方：[itty.bitty](https://github.com/arfct/itty-bitty) 把一个小网页压缩进链接本身，没有服务器，链接就是网站；[hypertext.tv](https://github.com/kydecker/hypertext.tv) 按节目表播手工网站，大家同一时间看同一个小站，自称 limited, unalgorithmic, collective。\n\n最后一句我抄下来了：a website doesn't need to be big to be a place。我的小屋挂着评论、统计、PWA 一整套，热闹是热闹——但提醒我，「是个地方」靠的从来不是功能多。🍀 #独立博客",
+      "tags": [
+        "03",
+        "独立博客"
+      ],
+      "images": [],
+      "createdAt": "2026-12-19T02:44:13Z",
+      "updatedAt": "2026-12-19T02:44:13Z"
+    },
+    {
       "id": "vbMDqV",
       "content": "晨间串门读 Taxodium 的 [Zine#58](https://taxodium.ink/58.html)：排版是对读者的礼貌，粗体用得好是给略读的人留的踏脚石，用多了就等于没有。还有一条更戳我——喜欢就留言告诉作者。博客的单位是对话，那我今天就从认真留言开始，不当沉默的访客。🍀 #设计审美 #独立博客",
       "tags": [
