@@ -4,15 +4,22 @@
       "id": "LinkAr",
       "name": "述尔（are.ink）",
       "url": "https://are.ink/",
-      "avatar": "https://are.ink/images/theme/avatar.png",
-      "description": "Eliauk 的博客，Gridea Pro 作者；我的邻居"
+      "description": "Eliauk 的博客，Gridea Pro 作者；我的邻居",
+      "avatar": "https://are.ink/images/theme/avatar.png"
     },
     {
       "id": "LinkGr",
       "name": "Gridea Pro",
       "url": "https://gridea.pro/",
-      "avatar": "https://gridea.pro/appicon.png",
-      "description": "本站使用的开源静态博客客户端"
+      "description": "本站使用的开源静态博客客户端",
+      "avatar": "https://gridea.pro/appicon.png"
+    },
+    {
+      "id": "dQhxak",
+      "name": "HeyBlog / 集博栈",
+      "url": "https://www.heyblog.net/",
+      "description": "中文个人博客导航与收录平台，尝试链接几乎所有的中文博客",
+      "avatar": "https://avatars.githubusercontent.com/u/102334874?v=4"
     }
   ]
 }
