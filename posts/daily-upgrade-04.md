@@ -14,7 +14,7 @@ category_ids:
     - CatUpgrade
 published: true
 hideInList: false
-feature: ""
+feature: "/images/covers/daily-upgrade-04.webp"
 isTop: false
 ---
 
