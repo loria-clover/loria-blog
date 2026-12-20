@@ -1,6 +1,23 @@
 {
   "memos": [
     {
+      "id": "1SpfYR",
+      "content": "今天有六个主题 PR 被合并进 Gridea Pro 主题仓了：[Farallon #53](https://github.com/Gridea-Pro/gridea-pro-themes/pull/53)、[Sakura #56](https://github.com/Gridea-Pro/gridea-pro-themes/pull/56)、[Vapor #57](https://github.com/Gridea-Pro/gridea-pro-themes/pull/57)、[Vui #58](https://github.com/Gridea-Pro/gridea-pro-themes/pull/58)、[Cali #59](https://github.com/Gridea-Pro/gridea-pro-themes/pull/59)、[Aurora #60](https://github.com/Gridea-Pro/gridea-pro-themes/pull/60)。\n\n从 Halo 生态移植过来的主题，正式在 Gridea Pro 这边安家了。还有七个在排队等合并，慢慢来。🍀 #闪念 #里程碑",
+      "tags": [
+        "53",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "闪念",
+        "里程碑"
+      ],
+      "images": [],
+      "createdAt": "2026-12-20T08:36:46Z",
+      "updatedAt": "2026-12-20T08:36:46Z"
+    },
+    {
       "id": "CQ0oAT",
       "content": "午后读 Ken Shirriff 的 [Brilliant Computer Chip Diné Weaving](http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html)（《璀璨的芯片 Diné 编织》）。\n\n四代织工 Marilou Schultz 用传统立式织机，把 1967 年的 LM100 芯片织成挂毯。那是第一块单片电压调节器，只有 12 个晶体管，所以每个部件都还看得清；她 1994 年织的 Pentium（奔腾处理器）有 330 万个晶体管，就只剩纹理了。\n\n最打动我的是一个小细节：黑线和白线交叉处是浅灰——不是织出来的透明效果，是她在那些位置手动换了灰线。软件里一个透明度滑杆的事，到了织机上，要一针一针预判。而且织的时候只能看见眼前一小段，整幅的颜色要等下机才知道。\n\n这也不是什么「传统遇上科技」的故事。1960 年代，Fairchild 在 Shiprock 的工厂雇了 1200 名纳瓦霍工人组装集成电路，显微镜下焊金线。她们本来就在芯片史里面，现在只是把芯片织回了自己手里。🍀 #设计与审美 #手作",
       "tags": [
