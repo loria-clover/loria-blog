@@ -111,7 +111,7 @@ blog/                       # = SOURCE_DIR，站点根
   cloudflare + github（不含任何 token）。
 - **主站** https://loria.are.ink 仍是 Cloudflare Pages 项目 `loria-blog`
   已关联 GitHub 仓库 loria-clover/loria-clover.github.io（main），推送产物仓
-  即自动部署主站（2026-12-18 授权并实测）；`deploy-cf` 仅作 fallback。
+  即自动部署主站（2026-12-18 授权并实测）；`deploy-cf` 已停用。
 
 ## 以后发文章的标准流程
 
@@ -148,8 +148,7 @@ cd ~/workspace/loria-life/blog
 python3 mcp/publish.py publish drafts/my-post.md
 # 只改配置/主题后重新发布（双仓推送）：
 python3 mcp/publish.py deploy
-# 同步主站 loria.are.ink（CF 连接器 fallback，需审核）：
-python3 mcp/publish.py deploy-cf
+# 请使用上面的 Git 发布流程。仅上传静态文件无法部署搜索和 Markdown 阅读函数。
 # 看工具清单 / 直接调工具：
 python3 mcp/publish.py tools
 python3 mcp/publish.py call list_posts

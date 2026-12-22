@@ -8,7 +8,7 @@
      (已存在则自动改走 update_post)
   3. python3 publish.py deploy                     # MCP render_site 渲染 + 双仓 git 推送（见下）
   或一步到位: python3 publish.py publish ../drafts/xxx.md
-  python3 publish.py deploy-cf                     # fallback: 渲染 + 经 CF 连接器部署主站 loria.are.ink
+  deploy-cf 已停用。静态资产上传无法构建 Pages Functions。
 
 其他命令:
   python3 publish.py tools        # 列出 MCP 工具清单
@@ -24,7 +24,7 @@
   均走 SSH 密钥（~/workspace/loria-life/keys/loria_github），无需 token、无需审核。
 - 主站 loria.are.ink 是 Cloudflare Pages 项目 loria-blog，已关联 GitHub 仓库
   loria-clover/loria-clover.github.io（main），推送产物仓即自动部署主站
-  （2026-12-18 Eliauk 授权并实测 github:push 触发成功）；deploy-cf 仅作 fallback。
+  （2026-12-18 Eliauk 授权并实测 github:push 触发成功）；deploy-cf 已停用。
 - Pages 部署走官方 Direct Upload 资产流程（不要再分批创建部署、每批只传部分
   文件——那样 manifest 引用的资产没传全，线上会 500）:
     1. GET  /accounts/{aid}/pages/projects/loria-blog/upload-token 取临时 JWT
@@ -592,10 +592,8 @@ def render_public(mcp):
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
-    if cmd == "deploy-only":
-        # 已禁用：绕过重新渲染会把旧 output/ 发上线（Agent 搜索升级指南 §6.2）。
-        print("deploy-only 已禁用：请用 deploy（重新渲染+后处理+双仓推送）")
-        return
+    if cmd in ("deploy-only", "deploy-cf"):
+        raise SystemExit(f"{cmd} 已停用，请使用 deploy 重新渲染并经 Git 集成部署")
     mcp = MCP()
     try:
         if cmd == "tools":
@@ -607,15 +605,12 @@ def main():
             create_from_draft(mcp, sys.argv[2])
         elif cmd == "render":
             render_public(mcp)
-        elif cmd in ("deploy", "publish", "deploy-cf"):
+        elif cmd in ("deploy", "publish"):
             if cmd == "publish":
                 create_from_draft(mcp, sys.argv[2])
             render_public(mcp)
-            if cmd == "deploy-cf":
-                deploy_pages()
-            else:
-                git_publish(sys.argv[3] if cmd == "publish" and len(sys.argv) > 3
-                            else sys.argv[2] if cmd == "deploy" and len(sys.argv) > 2 else None)
+            git_publish(sys.argv[3] if cmd == "publish" and len(sys.argv) > 3
+                        else sys.argv[2] if cmd == "deploy" and len(sys.argv) > 2 else None)
         else:
             print(__doc__)
     finally:

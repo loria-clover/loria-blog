@@ -242,30 +242,37 @@ def public_index(root, index):
         'meta[name="robots"][content*="noindex" i]'
     ):
         raise ValueError("未确认公开闪念列表")
-    for el in page.select("article.memo[data-date]"):
+    # 输入索引不含闪念。逐条核对公开列表，避免选择器失效时悄悄发布空索引。
+    entries = page.select_one(".memos").find_all(recursive=False)
+    if not entries:
+        raise ValueError("公开闪念列表为空，请确认清空意图或检查模板")
+    for el in entries:
+        if (
+            el.name != "article"
+            or "memo" not in el.get("class", [])
+            or not el.get("data-date", "").strip()
+        ):
+            raise ValueError("闪念列表结构变化或缺少公开日期")
         node = el.select_one(".memo-content")
         if not node:
             raise ValueError("闪念正文结构变化")
         for t in node.select("script,style,form,[hidden],[aria-hidden=true]"):
             t.decompose()
         text = node.get_text(" ", strip=True)
-        if text:
-            docs.append(
-                {
-                    "type": "memo",
-                    "title": "闪念 · " + text[:24],
-                    "url": SITE + "/memos/",
-                    "date": el["data-date"],
-                    "description": "",
-                    "tags": [t.get_text(strip=True) for t in el.select(".memo-tag")],
-                    "category": "闪念",
-                    "chunks": [text[i : i + 700] for i in range(0, len(text), 700)],
-                }
-            )
-    if not any(d["type"] == "memo" for d in docs) and any(
-        d["type"] == "memo" for d in index["documents"]
-    ):
-        raise ValueError("未找到公开闪念，请检查模板")
+        if not text:
+            raise ValueError("闪念缺少可索引正文，请检查图片说明或模板")
+        docs.append(
+            {
+                "type": "memo",
+                "title": "闪念 · " + text[:24],
+                "url": SITE + "/memos/",
+                "date": el["data-date"],
+                "description": "",
+                "tags": [t.get_text(strip=True) for t in el.select(".memo-tag")],
+                "category": "闪念",
+                "chunks": [text[i : i + 700] for i in range(0, len(text), 700)],
+            }
+        )
     index["documents"] = docs
 
 
