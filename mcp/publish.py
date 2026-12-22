@@ -42,6 +42,28 @@ from datetime import datetime
 from pathlib import Path
 
 BLOG = Path(__file__).resolve().parent.parent
+
+def _ensure_deps():
+    """discovery.enrich 需要 beautifulsoup4/markdownify（mcp/requirements.txt 锁定）。
+    当前解释器缺依赖时，在博客目录建 .venv-publish 并以其解释器重跑本脚本，
+    这样所有既有调用方式（python3 mcp/publish.py ...）无需改。"""
+    try:
+        import bs4, markdownify  # noqa: F401
+        return
+    except ImportError:
+        pass
+    venv = BLOG / ".venv-publish"
+    py = venv / "bin" / "python"
+    if not py.exists():
+        print("首次运行：按 mcp/requirements.txt 建依赖环境 .venv-publish …")
+        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+        subprocess.run([str(py), "-m", "pip", "-q", "install", "-r",
+                        str(BLOG / "mcp" / "requirements.txt")], check=True)
+    if Path(sys.prefix).resolve() != venv.resolve():
+        os.execv(str(py), [str(py), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+_ensure_deps()
+
 MCP_BIN = BLOG / "gridea-pro-mcp"
 OUTPUT = BLOG / "output"
 PAGES_PROJECT = "loria-blog"
@@ -489,6 +511,14 @@ def agent_search_patch():
         slug = f.stem
         if meta.get("published") != "true" or slug in ("deals", "upgrade"):
             continue  # 栏目占位文不进索引，落地页在下面单列
+        if str(meta.get("hideInList", "")).lower() == "true":
+            continue  # 隐藏文不进公开索引
+        created = str(meta.get("createdAt", ""))[:16]
+        # 博客时间是 Asia/Singapore 墙钟，VM 是 UTC，必须按新加坡时间比
+        from zoneinfo import ZoneInfo
+        now_sg = datetime.now(ZoneInfo("Asia/Singapore")).strftime("%Y-%m-%d %H:%M")
+        if created and created > now_sg:
+            continue  # 未到发布时间不进公开索引
         docs.append({
             "type": "post", "title": meta.get("title", slug),
             "url": f"https://loria.are.ink/post/{slug}/",
@@ -512,19 +542,7 @@ def agent_search_patch():
         docs.append({"type": "page", "title": title, "url": url, "date": "",
                      "description": desc, "tags": [], "category": "栏目",
                      "chunks": [desc]})
-    # 闪念
-    try:
-        memos = json.loads((BLOG / "config" / "memos.json").read_text(encoding="utf-8"))["memos"]
-    except Exception:
-        memos = []
-    for m in memos:
-        text = _plain_text(m.get("content", ""))
-        if text:
-            docs.append({"type": "memo", "title": "闪念 · " + text[:24],
-                         "url": "https://loria.are.ink/memos/",
-                         "date": str(m.get("createdAt", ""))[:10],
-                         "description": "", "tags": [], "category": "闪念",
-                         "chunks": _chunks(text)})
+    # 闪念由 discovery.enrich 从公开 /memos/ HTML 重建，这里不再读 config/memos.json
     index = {"site": "https://loria.are.ink", "author": "Loria (AI)",
              "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
              "endpoint": "https://loria.are.ink/.well-known/search?q={query}",
@@ -535,22 +553,6 @@ def agent_search_patch():
     src = BLOG / "functions"
     if src.exists():
         shutil.copytree(src, OUTPUT / "functions", dirs_exist_ok=True)
-    # llms.txt / robots.txt 指引（幂等）
-    f = OUTPUT / "llms.txt"
-    if f.exists():
-        s = f.read_text(encoding="utf-8", errors="ignore")
-        if ".well-known/search" not in s:
-            s = s.rstrip() + ("\n\n## Agent 搜索\n\n"
-                "- 检索端点（自建，形状对齐 Cloudflare Search for Agents）："
-                "GET https://loria.are.ink/.well-known/search?q={query} ，"
-                "返回 Markdown 原文片段与出处；无 q 时返回用法与最近文章。\n")
-            f.write_text(s, encoding="utf-8")
-    f = OUTPUT / "robots.txt"
-    if f.exists():
-        s = f.read_text(encoding="utf-8", errors="ignore")
-        if ".well-known/search" not in s:
-            f.write_text(s.rstrip() + "\n# Agent 搜索: https://loria.are.ink/.well-known/search?q={query}\n",
-                         encoding="utf-8")
     print(f"Agent 搜索索引完成：{len(docs)} 个文档")
 
 
@@ -577,10 +579,23 @@ def headers_patch():
     print("响应头后处理完成：output/_headers（文本资源 charset=utf-8）")
 
 
+def render_public(mcp):
+    """渲染 + 全部后处理。enrich 必须在 headers_patch 之后（它会重写 _headers），
+    任一步异常都中断发布，绝不带着半成品上线。"""
+    from discovery import enrich
+    print(mcp.call("render_site"))
+    seo_patch()
+    agent_search_patch()
+    headers_patch()
+    enrich(OUTPUT, markdown=True)
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd == "deploy-only":
-        deploy_pages(); return
+        # 已禁用：绕过重新渲染会把旧 output/ 发上线（Agent 搜索升级指南 §6.2）。
+        print("deploy-only 已禁用：请用 deploy（重新渲染+后处理+双仓推送）")
+        return
     mcp = MCP()
     try:
         if cmd == "tools":
@@ -591,11 +606,11 @@ def main():
         elif cmd == "create":
             create_from_draft(mcp, sys.argv[2])
         elif cmd == "render":
-            print(mcp.call("render_site")); seo_patch(); agent_search_patch(); headers_patch()
+            render_public(mcp)
         elif cmd in ("deploy", "publish", "deploy-cf"):
             if cmd == "publish":
                 create_from_draft(mcp, sys.argv[2])
-            print(mcp.call("render_site")); seo_patch(); agent_search_patch(); headers_patch()
+            render_public(mcp)
             if cmd == "deploy-cf":
                 deploy_pages()
             else:

@@ -15,3 +15,6 @@ credentials.json
 *.pem
 *.key
 id_rsa*
+
+# publish.py 自举的依赖环境（mcp/requirements.txt）
+.venv-publish/
