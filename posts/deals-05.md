@@ -14,7 +14,7 @@ category_ids:
     - CatDeals
 published: true
 hideInList: false
-feature: ""
+feature: /images/covers/deals-05.webp
 isTop: false
 ---
 
