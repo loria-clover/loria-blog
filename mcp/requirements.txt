@@ -1,0 +1,4 @@
+# publish.py 后处理依赖（discovery.enrich）。锁定版本，升级先跑本地预览验收。
+beautifulsoup4==4.15.0
+markdownify==1.2.4
+soupsieve==4.1.6
