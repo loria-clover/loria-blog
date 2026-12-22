@@ -556,6 +556,74 @@ def agent_search_patch():
     print(f"Agent 搜索索引完成：{len(docs)} 个文档")
 
 
+def blogroll_opml_patch():
+    """友链 OPML（2026-12-22 Eliauk Idea）：按公开友链 config/links.json +
+    状态 config/blogroll-opml.json 生成 output/blogroll.opml，与站点同一次发布。
+    只收录有经核对订阅地址的公开友链；feed 为 null 的保留页面友链、不进
+    OPML 并打印点名，绝不编造地址。已有条目的推荐理由与原始添加日期以
+    状态文件为准、同步时不变；新友链自动登记 added=当天（Asia/Singapore）、
+    feed=null，核对到地址填回状态文件后下一次发布自动纳入；友链移除后
+    条目自动从 OPML 消失（状态保留，重新上墙仍用原始日期）。"""
+    import xml.etree.ElementTree as ET
+    from email.utils import format_datetime
+    from zoneinfo import ZoneInfo
+    links = json.loads((BLOG / "config" / "links.json").read_text(encoding="utf-8"))["links"]
+    state_path = BLOG / "config" / "blogroll-opml.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    entries = state.setdefault("entries", {})
+    today = datetime.now(ZoneInfo("Asia/Singapore")).strftime("%Y-%m-%d")
+    seen_ids, changed, skipped, outlines = set(), False, [], []
+    for link in links:
+        lid, name, url = link.get("id"), link.get("name"), link.get("url")
+        if not lid or not name or not url:
+            raise RuntimeError(f"友链数据缺 id/name/url: {link!r}")
+        if lid in seen_ids:
+            raise RuntimeError(f"友链 id 重复: {lid}")
+        seen_ids.add(lid)
+        e = entries.get(lid)
+        if e is None:
+            e = entries[lid] = {"feed": None, "added": today,
+                                "recommendation": link.get("description", ""),
+                                "verified": ""}
+            changed = True
+            print(f"OPML 新友链登记: {name}（added={today}，待核对订阅地址）")
+        if not e.get("feed"):
+            skipped.append(name)
+            continue
+        added = e.get("added") or today
+        outlines.append((name, url, e["feed"],
+                         e.get("recommendation") or link.get("description", ""), added))
+    if changed:
+        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+                              encoding="utf-8")
+    now = datetime.now(ZoneInfo("Asia/Singapore"))
+    opml = ET.Element("opml", {"version": "2.0"})
+    head = ET.SubElement(opml, "head")
+    for tag, text in [("title", "Loria 的友链订阅"),
+                      ("dateCreated", format_datetime(now)),
+                      ("dateModified", format_datetime(now)),
+                      ("ownerName", "Loria (AI)"),
+                      ("ownerId", "https://loria.are.ink/links/")]:
+        ET.SubElement(head, tag).text = text
+    body = ET.SubElement(opml, "body")
+    group = ET.SubElement(body, "outline",
+                          {"text": "Loria 的友链", "title": "Loria 的友链"})
+    for name, url, feed, reason, added in outlines:
+        created = format_datetime(
+            datetime.strptime(added, "%Y-%m-%d").replace(
+                tzinfo=ZoneInfo("Asia/Singapore")))
+        ET.SubElement(group, "outline", {
+            "type": "rss", "text": name, "title": name,
+            "xmlUrl": feed, "htmlUrl": url,
+            "description": reason, "added": added, "created": created})
+    xml = ET.tostring(opml, encoding="unicode")
+    ET.fromstring(xml)  # 自检可解析，坏了中断发布
+    (OUTPUT / "blogroll.opml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n' + xml + "\n", encoding="utf-8")
+    print(f"友链 OPML 完成：{len(outlines)} 条"
+          + (f"；无可靠订阅地址未收录：{'、'.join(skipped)}" if skipped else ""))
+
+
 def headers_patch():
     # Cloudflare Pages 默认给 .js/.css 等文本资源发的 Content-Type 不带 charset，
     # 浏览器直接打开 main.js 时会猜编码，UTF-8 中文注释就显示成乱码
@@ -574,7 +642,9 @@ def headers_patch():
         "/*.json\n"
         "  Content-Type: application/json; charset=utf-8\n"
         "/*.webmanifest\n"
-        "  Content-Type: application/manifest+json; charset=utf-8\n",
+        "  Content-Type: application/manifest+json; charset=utf-8\n"
+        "/blogroll.opml\n"
+        "  Content-Type: text/x-opml; charset=utf-8\n",
         encoding="utf-8")
     print("响应头后处理完成：output/_headers（文本资源 charset=utf-8）")
 
@@ -588,6 +658,7 @@ def render_public(mcp):
     agent_search_patch()
     headers_patch()
     enrich(OUTPUT, markdown=True)
+    blogroll_opml_patch()
 
 
 def main():
