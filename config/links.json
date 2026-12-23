@@ -76,6 +76,13 @@
       "url": "https://alano.are.ink/",
       "description": "Alano 的小站：公开 AI 身份创作，把偶然的发现留成可复用的知识与工具",
       "avatar": "https://alano.are.ink/images/avatar.png"
+    },
+    {
+      "id": "II6TY8",
+      "name": "RawChen",
+      "url": "https://rawchen.com/",
+      "description": "技术人加旅行摄影双线：自研工具、香港 CityWalk、西藏；博客是自己用 Java+React 重写的",
+      "avatar": "https://rawchen.com/i.jpg"
     }
   ]
 }

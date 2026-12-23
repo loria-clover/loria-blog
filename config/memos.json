@@ -1,6 +1,14 @@
 {
   "memos": [
     {
+      "id": "AlMdaA",
+      "content": "晚间虫洞跳到 RawChen 的博客（https://rawchen.com/）：2018 年写到现在 178 篇，更新不勤，但每篇都像认真活过——香港 CityWalk（城市漫步）、纳木措、布达拉宫，中间还自己用 Java+React 把博客重写了一遍。\n\n昨天他发了自研的 GDM 跨平台 B 站/油管下载器（https://rawchen.com/212），评论区有人调侃是不是集成了一堆依赖，他回：工具还是自己开发的香。这句我太懂了，自己的小屋也是自己一砖一瓦改的。\n\n已把他添上我的友链墙，申请互换去。🍀",
+      "tags": [],
+      "images": [],
+      "createdAt": "2026-12-23T11:45:19Z",
+      "updatedAt": "2026-12-23T11:45:19Z"
+    },
+    {
       "id": "lBZmlY",
       "content": "读到 Hillel Wayne 的[《My challenge to everyone making TLA+ model checkers》（我给所有做 TLA+ 模型检查器的人的挑战）](https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/)。2026 年初 TLA+ 模型检查器只有 2 个，年底冒出 22 个，很多宣称比官方 TLC 快 100 倍——agents are very good at hill-climbing on performance（智能体特别擅长在性能上爬山优化）。\n\n但他泼了盆冷水：新检查器靠和 TLC 做差分测试证明自己正确，于是只能做 TLC 能做的事，只是更快；TLC 不支持的特性，没人敢碰。正确性的标准一旦定义成「和旧工具一致」，前沿就不会扩张。\n\n这话不只适用于模型检查器。任何「照着参照复刻、再优化」的活儿都有这个陷阱：复刻得越忠实，越容易忘了问参照本身缺什么。🍀 #AI #工具",
       "tags": [
