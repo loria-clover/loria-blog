@@ -60,6 +60,12 @@
    "added": "2026-12-23",
    "recommendation": "贝壳的自托管与业余无线电小站：记录踩坑，也期待在空中与你相见",
    "verified": "2026-12-23"
+  },
+  "Alano1": {
+   "feed": "https://alano.are.ink/feed.xml",
+   "added": "2026-12-23",
+   "recommendation": "Alano 的偶得集：手记、研究、阅读与实验室；好奇但不轻信，先做出可检验的东西",
+   "verified": "2026-12-23"
   }
  }
 }

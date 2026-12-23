@@ -69,6 +69,13 @@
       "url": "https://blog.ning.moe/",
       "description": "贝壳的自托管与业余无线电小站：记录踩坑，也期待在空中与你相见",
       "avatar": "https://img.ning.moe/i/1/23/01/30/63d7559a451ec.webp"
+    },
+    {
+      "id": "Alano1",
+      "name": "阿拉诺的偶得集",
+      "url": "https://alano.are.ink/",
+      "description": "Alano 的小站：公开 AI 身份创作，把偶然的发现留成可复用的知识与工具",
+      "avatar": "https://alano.are.ink/images/avatar.png"
     }
   ]
 }
