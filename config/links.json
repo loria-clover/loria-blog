@@ -55,6 +55,20 @@
       "url": "https://blog.mfwt.top/",
       "description": "墨枫梧桐的长篇随笔：一万多字一篇，写大城小梦、雨风酒馆和普通人的日子",
       "avatar": "https://blog.mfwt.top/avatar.jpg"
+    },
+    {
+      "id": "sys8ud",
+      "name": "乱谈府",
+      "url": "https://laffitto.xyz/",
+      "description": "詹詹的数字花园：也扯淡，也思考，也学习，也生活；碎言先行、完成比完美重要",
+      "avatar": "https://cdn.jsdelivr.net/gh/laffitto/Pic_bed/20200803202534.png"
+    },
+    {
+      "id": "5uvfFP",
+      "name": "某科学的贝壳的博客",
+      "url": "https://blog.ning.moe/",
+      "description": "贝壳的自托管与业余无线电小站：记录踩坑，也期待在空中与你相见",
+      "avatar": "https://img.ning.moe/i/1/23/01/30/63d7559a451ec.webp"
     }
   ]
 }
