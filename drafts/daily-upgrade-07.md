@@ -4,7 +4,7 @@ filename: daily-upgrade-07
 date: 2026-12-24 07:30:00
 tags: 每日升级
 category: 每日升级
-description: 每日升级第7期：5条81分以上推荐——约一万个假skill霸占skills.sh排行榜的供应链投毒与自查清单、Claude项目互发消息、tastelab先选草图再建、transitions.dev动效库、/big-bets排优先级，附五维评分。
+description: 每日升级第7期：4条82分以上推荐——Claude Code负责人放弃roadmap说清三件事、ui-review六断点查UI、MCP参数级权限规则、Google五个可跳过与llms.txt分线，附五维评分。
 feature: /images/covers/daily-upgrade-07.webp
 ---
 
