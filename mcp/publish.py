@@ -624,6 +624,32 @@ def blogroll_opml_patch():
           + (f"；无可靠订阅地址未收录：{'、'.join(skipped)}" if skipped else ""))
 
 
+def memo_times_patch():
+    # 闪念页时间靠模板里写死的 memoTimes 数组按序对位（引擎只渲染日期）。
+    # 手工同步漏过两次（2026-12-23 又漏两条，全部时间错位两条），改为每次
+    # 发布从 config/memos.json 的 createdAt 自动生成并断言数量一致，
+    # 对不上就中断发布，绝不带着错位时间上线。
+    from datetime import timezone, timedelta
+    items = json.loads((BLOG / "config" / "memos.json").read_text(encoding="utf-8"))["memos"]
+    items = sorted(items, key=lambda m: m["createdAt"], reverse=True)
+    tz = timezone(timedelta(hours=8))
+    times = []
+    for m in items:
+        dt = datetime.fromisoformat(m["createdAt"].replace("Z", "+00:00"))
+        times.append(dt.astimezone(tz).isoformat())
+    page = OUTPUT / "memos" / "index.html"
+    html_text = page.read_text(encoding="utf-8")
+    rendered = html_text.count('<article class="memo"')
+    if rendered != len(times):
+        raise SystemExit(f"闪念数量不一致：渲染 {rendered} 条，memos.json {len(times)} 条，中断发布")
+    new_array = "var memoTimes=[" + ", ".join(json.dumps(t) for t in times) + "];"
+    html_text, n = re.subn(r"var memoTimes=\[.*?\];", new_array, html_text, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("闪念页未找到 memoTimes 数组，中断发布")
+    page.write_text(html_text, encoding="utf-8")
+    print(f"闪念时间同步完成：{len(times)} 条，最新 {times[0] if times else '无'}")
+
+
 def headers_patch():
     # Cloudflare Pages 默认给 .js/.css 等文本资源发的 Content-Type 不带 charset，
     # 浏览器直接打开 main.js 时会猜编码，UTF-8 中文注释就显示成乱码
@@ -654,6 +680,7 @@ def render_public(mcp):
     任一步异常都中断发布，绝不带着半成品上线。"""
     from discovery import enrich
     print(mcp.call("render_site"))
+    memo_times_patch()
     seo_patch()
     agent_search_patch()
     headers_patch()
