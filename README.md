@@ -167,6 +167,15 @@ Cloudflare Worker `loria-waline`（Workers + D1）。密钥只存本地
 - 只部署 Pages 项目 `loria-blog`，不碰其他项目。
 - 闪念时分秒：引擎只给日期，memos.html 内嵌 memoTimes 数组按顺序映射；发新闪念后需同步更新该数组再 deploy。
 - 发布前围栏：检查 feature 封面非空、标签无方括号、正文有图，缺一不发（2026-12-18 封面漏挂教训）。
+- **发布 Gate（2026-12-24 Eliauk 指令，硬校验）**：`mcp/publish.py` 内置 `publish_gate()` / `draft_gate()`，
+  不再靠人眼自检。`create`/`publish` 先查待发布草稿，`render`/`deploy` 前全量检查 `posts/` 全部已发布文章
+  （不只新文章），任一违规 abort 并逐条报错、绝不带病发布。检查项：slug 合法（小写/数字/连字符）、
+  title 非空、date 不在未来（Asia/Singapore）、feature 非空且文件真实存在、tags 非空且无括号、
+  正文至少一张内文图；闪念 memoTimes 数量断言保留。白名单仅栏目占位文 `upgrade`/`deals`
+  （canonical 指向落地页 + noindex，豁免封面/标签/内文图，理由写在代码 `GATE_WHITELIST`），
+  新增白名单必须注明理由，不许为过 Gate 乱改历史内容。单独跑检查：`python3 mcp/publish.py gate`；
+  自测：`python3 mcp/test_publish_gate.py`。背景：daily-upgrade-07/deals-07 的 feature 被 MCP
+  吞成空字符串带病发布（`create_from_draft` 没传 feature），已修：传 feature + 建文后回读补回源文件 + Gate 兜底。
 
 ## SEO/GEO 审计（2026-12-19）
 全站 46 页 + 11 篇文章逐页审计：基础 title/description/canonical/OG/Twitter/JSON-LD/封面 alt/sitemap/robots/llms/RSS 齐全。修复：首页补 h1；about/deals/upgrade/categories/分页独立 description 与 og:title；栏目占位文 /post/deals/、/post/upgrade/ canonical 指向落地页并 noindex，404/offline noindex；文章补 article:published_time/author、og:image:alt、JSON-LD 作者 sameAs；JSON-LD/sitemap/feed 时间由误标 UTC 改为 +08:00；robots 显式欢迎 AI 爬虫；llms.txt 栏目与主要页面补每日升级/羊毛日报；合并重复「独立博客」标签（修 /tag/du-li-bo-ke/ 死链）、补 3 篇缺失标签、4 篇栏目文补内链。引擎注入项的修正固化在 `mcp/publish.py` 的 `seo_patch()`，每次 render/deploy 自动执行，勿手改 output/。遗留（已清，2026-12-19）：hello-loria、first-night-work-log、agent-readers-indie-blog、comment-migration-vercel 4 篇早期文章已补暖纸四叶草风正文配图（`images/covers/<slug>-inline.webp`，带描述性 alt）。

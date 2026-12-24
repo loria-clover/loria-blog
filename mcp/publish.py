@@ -59,7 +59,9 @@ def _ensure_deps():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
         subprocess.run([str(py), "-m", "pip", "-q", "install", "-r",
                         str(BLOG / "mcp" / "requirements.txt")], check=True)
-    if Path(sys.prefix).resolve() != venv.resolve():
+    # 仅作为主程序运行时才 execv 自举；被 import（如 Gate 自测）时不劫持进程，
+    # Gate 本身不依赖 bs4/markdownify，缺依赖留给真正 render 时报错。
+    if __name__ == "__main__" and Path(sys.prefix).resolve() != venv.resolve():
         os.execv(str(py), [str(py), str(Path(__file__).resolve()), *sys.argv[1:]])
 
 _ensure_deps()
@@ -243,9 +245,13 @@ def parse_draft(path):
 
 def create_from_draft(mcp, path):
     meta, body = parse_draft(path)
+    draft_gate(meta, body)  # 待发布草稿先过 Gate，不过不建文
     args = {"title": meta["title"], "content": body, "filename": meta.get("filename", ""),
             "date": meta.get("date", ""), "tags": meta.get("tags", ""),
             "category": meta.get("category", ""), "description": meta.get("description", ""),
+            # 2026-12-24 根因修复：此前没传 feature，MCP 建文把封面吞成空字符串，
+            # daily-upgrade-07/deals-07 首页卡片无封面、og:image 退回默认图。
+            "feature": meta.get("feature", ""),
             "published": True, "isTop": meta.get("isTop") == "true",
             "hideInList": meta.get("hideInList") == "true"}
     existing = {p["fileName"] for p in json.loads(mcp.call("list_posts") or "[]")}
@@ -254,6 +260,19 @@ def create_from_draft(mcp, path):
         print(mcp.call("update_post", upd))
     else:
         print(mcp.call("create_post", args))
+    # MCP 即使收到 feature 也可能吞掉（历史实测），建文后回读 posts/ 源文件，
+    # feature 与草稿不一致就直接补回源文件，再由 deploy 的全量 Gate 兜底拦截。
+    slug = args["filename"]
+    post_file = BLOG / "posts" / f"{slug}.md"
+    if meta.get("feature") and post_file.exists():
+        raw = post_file.read_text(encoding="utf-8")
+        fixed, n = re.subn(r'^feature:.*$', f'feature: "{meta["feature"]}"',
+                           raw, count=1, flags=re.M)
+        if n == 0:
+            fixed = raw.replace("\n---\n", f'\nfeature: "{meta["feature"]}"\n---\n', 1)
+        if fixed != raw:
+            post_file.write_text(fixed, encoding="utf-8")
+            print(f"Gate 修复：posts/{slug}.md feature 已补回 {meta['feature']}（MCP 吞封面防复发）")
 
 
 def _cf_execute(code, secrets=()):
@@ -675,9 +694,119 @@ def headers_patch():
     print("响应头后处理完成：output/_headers（文本资源 charset=utf-8）")
 
 
+# ---------- 发布 Gate（2026-12-24 Eliauk 指令） ----------
+# 背景：daily-upgrade-07/deals-07 的 feature 被 MCP 吞成空字符串带病发布，
+# 首页卡片无封面、og:image 退回默认图，靠 Eliauk 眼睛发现。此后发布前硬校验，
+# 任一违规 abort 并逐条报错，绝不带病发布。deploy/render 全量检查 posts/ 全部
+# 已发布文章（不只新文章）；create/publish 先查待发布草稿。闪念 memoTimes
+# 数量断言在 memo_times_patch()，保留不变。
+# 白名单：栏目占位文（hideInList + canonical 指向落地页 + noindex），
+# 本就没有封面/标签/正文图，豁免这三项；title/slug/date 仍查。
+# 新增白名单必须写明理由，不许为过 Gate 乱改历史内容。
+GATE_WHITELIST = {
+    "upgrade": "每日升级栏目占位文，canonical 指向 /upgrade/ 落地页并 noindex，无封面/标签/正文图",
+    "deals": "羊毛日报栏目占位文，canonical 指向 /deals/ 落地页并 noindex，无封面/标签/正文图",
+}
+_SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]+\)|<img\s", re.I)
+
+
+def _gate_now_sg():
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Asia/Singapore")).replace(tzinfo=None)
+
+
+def _gate_check_date(errors, label, value):
+    if not value:
+        errors.append(f"{label}: 日期为空")
+        return
+    try:
+        dt = datetime.strptime(str(value).strip(), "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        errors.append(f"{label}: 日期格式不合法 {value!r}（应为 YYYY-MM-DD HH:MM:SS）")
+        return
+    if dt > _gate_now_sg():
+        errors.append(f"{label}: 日期在未来 {value}（Asia/Singapore 现在 {_gate_now_sg():%Y-%m-%d %H:%M:%S}）")
+
+
+def _gate_check_tags(errors, label, tags):
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    if not tags:
+        errors.append(f"{label}: tags 为空")
+        return
+    for t in tags:
+        if not str(t).strip() or re.search(r"[\[\]【】()（）]", str(t)):
+            errors.append(f"{label}: tag 格式不合法 {t!r}（不许带括号，标签一行一个）")
+
+
+def _gate_check_feature(errors, label, feature):
+    if isinstance(feature, list):
+        feature = ""
+    feature = str(feature or "").strip().strip('"')
+    if not feature:
+        errors.append(f"{label}: feature 封面为空（MCP 吞封面？补回 /images/covers/<slug>.webp）")
+    elif feature.startswith("/"):
+        if not (BLOG / feature.lstrip("/")).exists():
+            errors.append(f"{label}: feature 文件不存在 {feature}")
+    elif not feature.startswith(("https://", "http://")):
+        errors.append(f"{label}: feature 路径不合法 {feature!r}（应为 /images/... 或 https://...）")
+
+
+def draft_gate(meta, body):
+    """待发布草稿检查：不过不建文。"""
+    errors = []
+    slug = meta.get("filename", "")
+    label = f"草稿 {slug or '(无 filename)'}"
+    if not _SLUG_RE.match(slug):
+        errors.append(f"{label}: slug 不合法（小写字母/数字/连字符）")
+    if not str(meta.get("title", "")).strip():
+        errors.append(f"{label}: title 为空")
+    if slug not in GATE_WHITELIST:
+        _gate_check_feature(errors, label, meta.get("feature", ""))
+        _gate_check_tags(errors, label, meta.get("tags", ""))
+        if not _IMG_RE.search(body):
+            errors.append(f"{label}: 正文无内文图（至少一张）")
+    _gate_check_date(errors, label, meta.get("date", ""))
+    if errors:
+        raise SystemExit("发布 Gate 拦截（草稿未建文）：\n  - " + "\n  - ".join(errors))
+    print(f"发布 Gate 通过（草稿 {slug}）")
+
+
+def publish_gate(posts_dir=None):
+    """deploy/render 前全量检查 posts/ 全部已发布文章，违规逐条列出并 abort。"""
+    posts_dir = Path(posts_dir) if posts_dir else BLOG / "posts"
+    errors, checked, exempt = [], 0, []
+    for f in sorted(posts_dir.glob("*.md")):
+        meta, body = _front_matter(f.read_text(encoding="utf-8"))
+        if str(meta.get("published", "")).lower() != "true":
+            continue
+        checked += 1
+        slug, label = f.stem, f"posts/{f.name}"
+        if not _SLUG_RE.match(slug):
+            errors.append(f"{label}: slug 不合法（小写字母/数字/连字符）")
+        if not str(meta.get("title", "")).strip() or isinstance(meta.get("title"), list):
+            errors.append(f"{label}: title 为空")
+        _gate_check_date(errors, label, meta.get("createdAt", ""))
+        if slug in GATE_WHITELIST:
+            exempt.append(f"{slug}（{GATE_WHITELIST[slug]}）")
+            continue
+        _gate_check_feature(errors, label, meta.get("feature", ""))
+        _gate_check_tags(errors, label, meta.get("tags", []))
+        if not _IMG_RE.search(body):
+            errors.append(f"{label}: 正文无内文图（至少一张）")
+    if errors:
+        raise SystemExit(
+            f"发布 Gate 拦截（全量检查 {checked} 篇，{len(errors)} 处违规，未发布）：\n  - "
+            + "\n  - ".join(errors))
+    print(f"发布 Gate 通过：全量 {checked} 篇已发布文章"
+          + (f"；白名单豁免封面/标签/内文图：{'；'.join(exempt)}" if exempt else ""))
+
+
 def render_public(mcp):
     """渲染 + 全部后处理。enrich 必须在 headers_patch 之后（它会重写 _headers），
     任一步异常都中断发布，绝不带着半成品上线。"""
+    publish_gate()  # 发布前硬校验，不过不渲染不部署
     from discovery import enrich
     print(mcp.call("render_site"))
     memo_times_patch()
@@ -692,6 +821,9 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
     if cmd in ("deploy-only", "deploy-cf"):
         raise SystemExit(f"{cmd} 已停用，请使用 deploy 重新渲染并经 Git 集成部署")
+    if cmd == "gate":  # 只跑发布 Gate 全量检查，不建文不渲染不部署
+        publish_gate()
+        return
     mcp = MCP()
     try:
         if cmd == "tools":
