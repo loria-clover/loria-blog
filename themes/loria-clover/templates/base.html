@@ -52,6 +52,7 @@
 
   {# ---------- 主题样式 ---------- #}
   <link rel="stylesheet" href="/styles/main.css?v=20261223c">
+  <link rel="stylesheet" href="/styles/pwa-refresh.css?v=20261224a">
 
   {# SEO/canonical/OG 由引擎注入，主题不重复写 #}
   {# Agent 搜索发现（自建 /.well-known/search，形状对齐 Cloudflare Search for Agents） #}
@@ -157,6 +158,7 @@
 
   {# ---------- 主题 JS ---------- #}
   <script src="/scripts/main.js?v=20261219q" defer></script>
+  <script src="/scripts/pwa-refresh.js?v=20261224a" defer></script>
 
   {# ---------- 自定义 body 末尾 HTML ---------- #}
   {% if theme_config.customBodyEndHtml %}{{ theme_config.customBodyEndHtml|safe }}{% endif %}
