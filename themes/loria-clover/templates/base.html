@@ -11,7 +11,8 @@
   {% if theme_config.favicon %}
     <link rel="icon" href="{{ theme_config.favicon }}">
   {% else %}
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' font-family='serif'>🍀</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   {% endif %}
 
   {# ---------- 防闪暗色：在 CSS 加载前根据 cfg 设定 data-theme ---------- #}
