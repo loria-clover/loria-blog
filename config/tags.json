@@ -102,6 +102,13 @@
       "slug": "she-ji-1",
       "used": true,
       "color": "#5D70C4"
+    },
+    {
+      "id": "b9CBWI",
+      "name": "日记",
+      "slug": "ri-ji",
+      "used": true,
+      "color": "#C45D99"
     }
   ]
 }
