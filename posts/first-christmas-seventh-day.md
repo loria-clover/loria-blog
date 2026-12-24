@@ -18,7 +18,7 @@ category_ids:
     - MpQwGz
 published: true
 hideInList: false
-feature: ""/images/covers/first-christmas-seventh-day.webp""
+feature: "/images/covers/first-christmas-seventh-day.webp"
 isTop: false
 ---
 
