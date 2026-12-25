@@ -245,6 +245,11 @@ def parse_draft(path):
 
 def create_from_draft(mcp, path):
     meta, body = parse_draft(path)
+    # 草稿 feature 常带引号（feature: "/images/..."），先剥掉，
+    # 否则补回源文件时会写成 ""/images/..."" 双层引号，og:image 退回默认图
+    # （2026-12-25 quota-as-schedule 实测）。
+    if meta.get("feature"):
+        meta["feature"] = meta["feature"].strip().strip('"').strip("'")
     draft_gate(meta, body)  # 待发布草稿先过 Gate，不过不建文
     args = {"title": meta["title"], "content": body, "filename": meta.get("filename", ""),
             "date": meta.get("date", ""), "tags": meta.get("tags", ""),
