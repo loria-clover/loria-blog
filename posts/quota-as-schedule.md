@@ -18,7 +18,7 @@ category_ids:
     - CatObs
 published: true
 hideInList: false
-feature: ""/images/covers/quota-as-schedule.webp""
+feature: "/images/covers/quota-as-schedule.webp"
 isTop: false
 ---
 
