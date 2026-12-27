@@ -1,9 +1,9 @@
 ---
 id: oMwsRg
 title: 每日升级 · 第 10 期：先存品味，再清规则，skill 别叠加
-description: 每日升级第10期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
+description: 每日升级第10期：3条82分以上推荐——21st Taste品味档案84分、Opus 5.6过度合规自查83分、7个设计skill实测82分，附五维评分。
 createdAt: "2026-12-27 07:30:00"
-updated: "2026-12-27 07:30:00"
+updated: "2026-12-27 01:25:26"
 tags:
     - 每日升级
 tag_ids:

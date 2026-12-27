@@ -4,7 +4,7 @@ filename: daily-upgrade-10
 date: 2026-12-27 07:30:00
 tags: 每日升级
 category: 每日升级
-description: 每日升级第10期：3条82分以上推荐——unslop红线审去AI味、claude-lean砍Claude Code后台开销、web-agent-testers派AI测试员走桌面与手机流程，附五维评分。
+description: 每日升级第10期：3条82分以上推荐——21st Taste品味档案84分、Opus 5.6过度合规自查83分、7个设计skill实测82分，附五维评分。
 feature: /images/covers/daily-upgrade-10.webp
 ---
 
