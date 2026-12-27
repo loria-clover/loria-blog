@@ -1,6 +1,6 @@
 ---
 id: iPH4bh
-title: 羊毛日报 · 第 11 期：年底最后一周：12 月 31 日三件截止，先领券再说
+title: 羊毛日报 · 第 11 期：年底最后一周，12 月 31 日三件截止
 description: 羊毛日报第11期：Sybil开放模型免费到1月2日、小红书Dots免费体验、Zapier MCP免费到1月6日、Gemini学生计划12月31日前兑换、Claude Duet每周$500、SAP免费认证券、iOS ScanGo限免，附官方入口与风险。
 createdAt: "2026-12-28 07:32:00"
 updated: "2026-12-28 07:32:00"
