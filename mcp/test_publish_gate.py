@@ -18,6 +18,7 @@ tags:
 published: true
 hideInList: false
 feature: "/images/covers/hello-loria.webp"
+description: "测试摘要"
 ---
 
 正文。

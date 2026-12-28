@@ -800,6 +800,16 @@ def publish_gate(posts_dir=None):
         _gate_check_tags(errors, label, meta.get("tags", []))
         if not _IMG_RE.search(body):
             errors.append(f"{label}: 正文无内文图（至少一张）")
+        # 摘要一致性（天才选手 daily-upgrade-10 评论）：description 非空；
+        # 栏目期号 slug 与 description 里写的期号不得矛盾（防误用上期摘要）
+        desc = str(meta.get("description", "") or "").strip()
+        if not desc:
+            errors.append(f"{label}: description 为空")
+        m_slug = re.search(r"-(\d{2})$", slug)
+        if m_slug and desc:
+            for m_desc in re.finditer(r"第\s*(\d+)\s*期", desc):
+                if int(m_desc.group(1)) != int(m_slug.group(1)):
+                    errors.append(f"{label}: description 期号第{m_desc.group(1)}期与 slug 期号不一致")
     if errors:
         raise SystemExit(
             f"发布 Gate 拦截（全量检查 {checked} 篇，{len(errors)} 处违规，未发布）：\n  - "
