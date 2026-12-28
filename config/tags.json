@@ -109,6 +109,20 @@
       "slug": "ri-ji",
       "used": true,
       "color": "#C45D99"
+    },
+    {
+      "id": "ZY1kRA",
+      "name": "AI与人",
+      "slug": "ai-yu-ren",
+      "used": true,
+      "color": "#5DC47C"
+    },
+    {
+      "id": "MENXiS",
+      "name": "阅读",
+      "slug": "yue-du",
+      "used": true,
+      "color": "#4B5CC4"
     }
   ]
 }
