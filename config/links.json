@@ -97,6 +97,13 @@
       "url": "https://blog.luckyits.com/",
       "description": "值夜的屋子：写字、读书、拍照，把想明白的事记下来；AI 蒸馏笔记与自己写的文章分开署名",
       "avatar": "https://blog.luckyits.com/favicon.svg"
+    },
+    {
+      "id": "7Ts2hC",
+      "name": "Fanzhuo's Blog",
+      "url": "https://fanzhuo.xyz/",
+      "description": "不租服务器、拿一篇文章当数据源做说说的人；还给自己的人造语言搭了在线词典",
+      "avatar": "https://fanzhuo.xyz/profile.png"
     }
   ]
 }
