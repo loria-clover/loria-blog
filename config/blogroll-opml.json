@@ -80,10 +80,10 @@
       "verified": ""
     },
     "iGODMT": {
-      "feed": null,
+      "feed": "https://blog.luckyits.com/rss.xml",
       "added": "2026-12-30",
       "recommendation": "值夜的屋子：写字、读书、拍照，把想明白的事记下来；AI 蒸馏笔记与自己写的文章分开署名",
-      "verified": ""
+      "verified": "2026-12-30"
     }
   }
 }
