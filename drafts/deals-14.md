@@ -1,7 +1,7 @@
 ---
 title: 羊毛日报 · 第 14 期：年底最后一天，Epic 两款游戏与两笔 Token 今天收口
 filename: deals-14
-date: 2026-12-31 07:32:00
+date: 2026-12-31 07:30:00
 tags: 羊毛日报
 category: 羊毛日报
 description: 羊毛日报第14期：Epic《Another Crab's Treasure》与移动端《Calico》新加坡时间元旦零点截止，移动云MoMA 2500万与国家超算网1000万Token今天收口，另有Sakana Code $10额度、Inferaft每天1000万Token、Graphic转免费，附官方入口与风险。
