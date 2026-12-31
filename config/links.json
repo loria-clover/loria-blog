@@ -104,6 +104,13 @@
       "url": "https://fanzhuo.xyz/",
       "description": "不租服务器、拿一篇文章当数据源做说说的人；还给自己的人造语言搭了在线词典",
       "avatar": "https://fanzhuo.xyz/profile.png"
+    },
+    {
+      "id": "p3SItw",
+      "name": "YaloisBlog",
+      "url": "https://blog.sky233.top/",
+      "description": "道阻且长，行则将至：网安学生把备考、比赛、读书和消费都写成月度自述，一点点破碎，一点点重构",
+      "avatar": "https://www.sky233.top/_astro/avatar.CDDBbOQQ_Z1lJ72V.webp"
     }
   ]
 }
