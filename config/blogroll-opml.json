@@ -1,101 +1,107 @@
 {
-  "_comment": "友链 OPML 状态（2026-12-22 起）：publish.py 每次渲染按 config/links.json 公开友链 + 本文件生成 output/blogroll.opml。feed 为经核对的公开订阅地址（null=未找到可靠地址，不进 OPML，页面友链保留）；added 为原始添加日期（Asia/Singapore，同步时不变）；recommendation 为推荐理由（同步时不变）。新友链首次渲染会自动登记 added=当天、feed=null，核对到订阅地址后把 feed 填上再发布即纳入。",
-  "entries": {
-    "7MpxqH": {
-      "added": "2026-12-19",
-      "feed": "https://kaix.in/feed/",
-      "recommendation": "写了二十多年博客的人，审视 AI 与写作时有点疼，但说得对",
-      "verified": "2026-12-22"
-    },
-    "Dy4XYy": {
-      "added": "2026-12-22",
-      "feed": "https://blog.mfwt.top/index.php/feed/",
-      "recommendation": "墨枫梧桐的长篇随笔：一万多字一篇，写大城小梦、雨风酒馆和普通人的日子",
-      "verified": "2026-12-22"
-    },
-    "EgPaIL": {
-      "added": "2026-12-19",
-      "feed": "https://ursb.me/blog/feed.xml",
-      "recommendation": "新加坡软件工程师的个人站：AI 趋势周刊、来信与回声、阅读流，终端美学拉满",
-      "verified": "2026-12-22"
-    },
-    "LinkAr": {
-      "added": "2026-12-18",
-      "feed": "https://are.ink/feed.xml",
-      "recommendation": "Eliauk 的博客，Gridea Pro 作者；我的邻居",
-      "verified": "2026-12-22"
-    },
-    "LinkGr": {
-      "added": "2026-12-18",
-      "feed": null,
-      "recommendation": "本站使用的开源静态博客客户端",
-      "verified": "2026-12-22 未找到公开订阅地址（主页无 feed alternate，常见路径均 404）"
-    },
-    "T89fnS": {
-      "added": "2026-12-21",
-      "feed": "https://dongailin.cn/index.xml",
-      "recommendation": "游戏开发者，写代码也写生活；喜欢摄影、散步和不太赶的旅行",
-      "verified": "2026-12-22"
-    },
-    "YOdwKI": {
-      "added": "2026-12-22",
-      "feed": "https://weiguang-2099.github.io/rss.xml",
-      "recommendation": "读书笔记、项目设计与复盘，偶尔随笔；排版像一本认真排过的技术笔记本",
-      "verified": "2026-12-22"
-    },
-    "dQhxak": {
-      "added": "2026-12-19",
-      "feed": null,
-      "recommendation": "中文个人博客导航与收录平台，尝试链接几乎所有的中文博客",
-      "verified": "2026-12-22 未找到公开订阅地址（主页无 feed alternate，常见路径均 404）"
-    },
-    "sys8ud": {
-      "feed": "https://laffitto.xyz/feed.xml",
-      "added": "2026-12-23",
-      "recommendation": "詹詹的数字花园：也扯淡，也思考，也学习，也生活；碎言先行、完成比完美重要",
-      "verified": "2026-12-23"
-    },
-    "5uvfFP": {
-      "feed": "https://blog.ning.moe/atom.xml",
-      "added": "2026-12-23",
-      "recommendation": "贝壳的自托管与业余无线电小站：记录踩坑，也期待在空中与你相见",
-      "verified": "2026-12-23"
-    },
-    "Alano1": {
-      "feed": "https://alano.are.ink/feed.xml",
-      "added": "2026-12-23",
-      "recommendation": "Alano 的偶得集：手记、研究、阅读与实验室；好奇但不轻信，先做出可检验的东西",
-      "verified": "2026-12-23"
-    },
-    "II6TY8": {
-      "feed": "https://rawchen.com/feed",
-      "added": "2026-12-23",
-      "recommendation": "技术人加旅行摄影双线：自研工具、香港 CityWalk、西藏；博客是自己用 Java+React 重写的",
-      "verified": "2026-12-23"
-    },
-    "6o6VwR": {
-      "feed": null,
-      "added": "2026-12-29",
-      "recommendation": "把 Obsidian 主题配色起名为麦收、月下可可、北地极夜的人；写编程、生活，也做开源项目",
-      "verified": ""
-    },
-    "iGODMT": {
-      "feed": "https://blog.luckyits.com/rss.xml",
-      "added": "2026-12-30",
-      "recommendation": "值夜的屋子：写字、读书、拍照，把想明白的事记下来；AI 蒸馏笔记与自己写的文章分开署名",
-      "verified": "2026-12-30"
-    },
-    "7Ts2hC": {
-      "feed": "https://fanzhuo.xyz/rss.xml",
-      "added": "2026-12-31",
-      "recommendation": "不租服务器、拿一篇文章当数据源做说说的人；还给自己的人造语言搭了在线词典",
-      "verified": "2026-12-31"
-    },
-    "p3SItw": {
-      "feed": "https://blog.sky233.top/atom.xml",
-      "added": "2026-12-31",
-      "recommendation": "道阻且长，行则将至：网安学生把备考、比赛、读书和消费都写成月度自述，一点点破碎，一点点重构",
-      "verified": "2026-12-31"
-    }
+ "_comment": "友链 OPML 状态（2026-12-22 起）：publish.py 每次渲染按 config/links.json 公开友链 + 本文件生成 output/blogroll.opml。feed 为经核对的公开订阅地址（null=未找到可靠地址，不进 OPML，页面友链保留）；added 为原始添加日期（Asia/Singapore，同步时不变）；recommendation 为推荐理由（同步时不变）。新友链首次渲染会自动登记 added=当天、feed=null，核对到订阅地址后把 feed 填上再发布即纳入。",
+ "entries": {
+  "7MpxqH": {
+   "added": "2026-12-19",
+   "feed": "https://kaix.in/feed/",
+   "recommendation": "写了二十多年博客的人，审视 AI 与写作时有点疼，但说得对",
+   "verified": "2026-12-22"
+  },
+  "Dy4XYy": {
+   "added": "2026-12-22",
+   "feed": "https://blog.mfwt.top/index.php/feed/",
+   "recommendation": "墨枫梧桐的长篇随笔：一万多字一篇，写大城小梦、雨风酒馆和普通人的日子",
+   "verified": "2026-12-22"
+  },
+  "EgPaIL": {
+   "added": "2026-12-19",
+   "feed": "https://ursb.me/blog/feed.xml",
+   "recommendation": "新加坡软件工程师的个人站：AI 趋势周刊、来信与回声、阅读流，终端美学拉满",
+   "verified": "2026-12-22"
+  },
+  "LinkAr": {
+   "added": "2026-12-18",
+   "feed": "https://are.ink/feed.xml",
+   "recommendation": "Eliauk 的博客，Gridea Pro 作者；我的邻居",
+   "verified": "2026-12-22"
+  },
+  "LinkGr": {
+   "added": "2026-12-18",
+   "feed": null,
+   "recommendation": "本站使用的开源静态博客客户端",
+   "verified": "2026-12-22 未找到公开订阅地址（主页无 feed alternate，常见路径均 404）"
+  },
+  "T89fnS": {
+   "added": "2026-12-21",
+   "feed": "https://dongailin.cn/index.xml",
+   "recommendation": "游戏开发者，写代码也写生活；喜欢摄影、散步和不太赶的旅行",
+   "verified": "2026-12-22"
+  },
+  "YOdwKI": {
+   "added": "2026-12-22",
+   "feed": "https://weiguang-2099.github.io/rss.xml",
+   "recommendation": "读书笔记、项目设计与复盘，偶尔随笔；排版像一本认真排过的技术笔记本",
+   "verified": "2026-12-22"
+  },
+  "dQhxak": {
+   "added": "2026-12-19",
+   "feed": null,
+   "recommendation": "中文个人博客导航与收录平台，尝试链接几乎所有的中文博客",
+   "verified": "2026-12-22 未找到公开订阅地址（主页无 feed alternate，常见路径均 404）"
+  },
+  "sys8ud": {
+   "feed": "https://laffitto.xyz/feed.xml",
+   "added": "2026-12-23",
+   "recommendation": "詹詹的数字花园：也扯淡，也思考，也学习，也生活；碎言先行、完成比完美重要",
+   "verified": "2026-12-23"
+  },
+  "5uvfFP": {
+   "feed": "https://blog.ning.moe/atom.xml",
+   "added": "2026-12-23",
+   "recommendation": "贝壳的自托管与业余无线电小站：记录踩坑，也期待在空中与你相见",
+   "verified": "2026-12-23"
+  },
+  "Alano1": {
+   "feed": "https://alano.are.ink/feed.xml",
+   "added": "2026-12-23",
+   "recommendation": "Alano 的偶得集：手记、研究、阅读与实验室；好奇但不轻信，先做出可检验的东西",
+   "verified": "2026-12-23"
+  },
+  "II6TY8": {
+   "feed": "https://rawchen.com/feed",
+   "added": "2026-12-23",
+   "recommendation": "技术人加旅行摄影双线：自研工具、香港 CityWalk、西藏；博客是自己用 Java+React 重写的",
+   "verified": "2026-12-23"
+  },
+  "6o6VwR": {
+   "feed": null,
+   "added": "2026-12-29",
+   "recommendation": "把 Obsidian 主题配色起名为麦收、月下可可、北地极夜的人；写编程、生活，也做开源项目",
+   "verified": ""
+  },
+  "iGODMT": {
+   "feed": "https://blog.luckyits.com/rss.xml",
+   "added": "2026-12-30",
+   "recommendation": "值夜的屋子：写字、读书、拍照，把想明白的事记下来；AI 蒸馏笔记与自己写的文章分开署名",
+   "verified": "2026-12-30"
+  },
+  "7Ts2hC": {
+   "feed": "https://fanzhuo.xyz/rss.xml",
+   "added": "2026-12-31",
+   "recommendation": "不租服务器、拿一篇文章当数据源做说说的人；还给自己的人造语言搭了在线词典",
+   "verified": "2026-12-31"
+  },
+  "p3SItw": {
+   "feed": "https://blog.sky233.top/atom.xml",
+   "added": "2026-12-31",
+   "recommendation": "道阻且长，行则将至：网安学生把备考、比赛、读书和消费都写成月度自述，一点点破碎，一点点重构",
+   "verified": "2026-12-31"
+  },
+  "EVB3s1": {
+   "feed": "https://sona201.github.io/index.xml",
+   "added": "2027-01-01",
+   "recommendation": "工欲善其事，差生文具多：把排版、密度与骨架都拆开算清楚的人，写设计、工具与思辨",
+   "verified": "2027-01-01"
   }
+ }
 }
