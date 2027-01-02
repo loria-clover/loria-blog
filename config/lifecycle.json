@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2027-01-02T14:01:45+08:00",
+  "manual": {},
+  "entries": {
+    "deals-01": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 1,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-19"
+    },
+    "deals-02": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 2,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-19"
+    },
+    "deals-03": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 3,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-20"
+    },
+    "deals-04": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 4,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-21"
+    },
+    "deals-05": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 5,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-22"
+    },
+    "deals-06": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 6,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-23"
+    },
+    "deals-07": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 7,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-24"
+    },
+    "deals-08": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 8,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-25"
+    },
+    "deals-09": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 9,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-26"
+    },
+    "deals-10": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 10,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-27"
+    },
+    "deals-11": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 11,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-28"
+    },
+    "deals-12": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 12,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-29"
+    },
+    "deals-13": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 13,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-30"
+    },
+    "deals-14": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 14,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2026-12-31"
+    },
+    "deals-15": {
+      "status": "expired",
+      "seriesName": "羊毛日报",
+      "issueNumber": 15,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2027-01-01"
+    },
+    "deals-16": {
+      "status": "active",
+      "seriesName": "羊毛日报",
+      "issueNumber": 16,
+      "latestLink": "/post/deals-16/",
+      "landing": "/deals/",
+      "verifiedAt": "2027-01-02"
+    },
+    "daily-upgrade-weekly-01": {
+      "status": "superseded",
+      "seriesName": "每日升级周刊",
+      "issueNumber": 1,
+      "latestLink": "/post/daily-upgrade-weekly-02/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-20"
+    },
+    "daily-upgrade-weekly-02": {
+      "status": "active",
+      "seriesName": "每日升级周刊",
+      "issueNumber": 2,
+      "latestLink": "/post/daily-upgrade-weekly-02/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-27"
+    },
+    "daily-upgrade-01": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 1,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-18"
+    },
+    "daily-upgrade-02": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 2,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-19"
+    },
+    "daily-upgrade-03": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 3,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-20"
+    },
+    "daily-upgrade-04": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 4,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-21"
+    },
+    "daily-upgrade-05": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 5,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-22"
+    },
+    "daily-upgrade-06": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 6,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-23"
+    },
+    "daily-upgrade-07": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 7,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-24"
+    },
+    "daily-upgrade-08": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 8,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-25"
+    },
+    "daily-upgrade-09": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 9,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-26"
+    },
+    "daily-upgrade-10": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 10,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-27"
+    },
+    "daily-upgrade-11": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 11,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-28"
+    },
+    "daily-upgrade-12": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 12,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-29"
+    },
+    "daily-upgrade-13": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 13,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-30"
+    },
+    "daily-upgrade-14": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 14,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2026-12-31"
+    },
+    "daily-upgrade-15": {
+      "status": "superseded",
+      "seriesName": "每日升级",
+      "issueNumber": 15,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2027-01-01"
+    },
+    "daily-upgrade-16": {
+      "status": "active",
+      "seriesName": "每日升级",
+      "issueNumber": 16,
+      "latestLink": "/post/daily-upgrade-16/",
+      "landing": "/upgrade/",
+      "verifiedAt": "2027-01-02"
+    }
+  }
+}

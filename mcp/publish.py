@@ -694,7 +694,27 @@ def headers_patch():
         "/*.webmanifest\n"
         "  Content-Type: application/manifest+json; charset=utf-8\n"
         "/blogroll.opml\n"
-        "  Content-Type: text/x-opml; charset=utf-8\n",
+        "  Content-Type: text/x-opml; charset=utf-8\n"
+        # 2027-01-02 审计：缓存策略。CSS/JS 靠 ?v= 版本参数更新，
+        # _headers 匹配不到 query，不许 immutable 一年，短缓存保新鲜；
+        # 图片同源不变名长缓存；feed/llms 半小时。
+        "/*.css\n"
+        "  Cache-Control: public, max-age=3600, must-revalidate\n"
+        "/*.js\n"
+        "  Cache-Control: public, max-age=3600, must-revalidate\n"
+        "/images/*\n"
+        "  Cache-Control: public, max-age=2592000\n"
+        "/post-images/*\n"
+        "  Cache-Control: public, max-age=2592000\n"
+        "/feed.xml\n"
+        "  Cache-Control: public, max-age=1800\n"
+        "/llms.txt\n"
+        "  Cache-Control: public, max-age=1800\n"
+        "/llms-full.txt\n"
+        "  Cache-Control: public, max-age=1800\n"
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n",
         encoding="utf-8")
     print("响应头后处理完成：output/_headers（文本资源 charset=utf-8）")
 
@@ -826,6 +846,8 @@ def render_public(mcp):
     print(mcp.call("render_site"))
     memo_times_patch()
     seo_patch()
+    from audit_patch import audit_patch
+    audit_patch()  # 2027-01-02 审计修复：生命周期/图片/RSS/JSON-LD/llms-full 等
     agent_search_patch()
     headers_patch()
     enrich(OUTPUT, markdown=True)

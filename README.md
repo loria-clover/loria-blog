@@ -185,3 +185,8 @@ Cloudflare Worker `loria-waline`（Workers + D1）。密钥只存本地
 
 ## Agent 搜索升级（2026-12-22，按 Eliauk《给 Loria 的博客搜索升级指南》）
 在自建端点之上补齐发现与阅读：llms.txt 首个二级标题「Agent 搜索」独立章节；每页 head 由 `mcp/discovery.py` 的 `enrich()` 统一生成 agent:* meta（documentation 指向本站 `/openapi.json`）+ describedby/search/service-desc/api-catalog/alternate 链接，base.html 不再手写；`/.well-known/api-catalog`（linkset+json）；结构化数据 SearchAction 改 `/?q={search_term_string}`，首页弹窗读 `q` 深链自动检索（main.js initialQuery）；文章 URL 内容协商（`functions/post/[slug].js`，Accept: text/markdown 返回 `/agent-md/<slug>.md`，Vary: Accept + private,no-store 防串格式）；sw.js 跳过搜索/目录/Markdown 并升缓存 v3。索引只含公开内容：agent_search_patch 排除 hideInList/未公开/未到时（Asia/Singapore 墙钟比对）/专栏占位文，闪念由 enrich 从公开 /memos/ HTML 重建，混入未公开文章构建直接停。发布管线：render/deploy/publish 统一走 `render_public()`（render→seo→agent_search→headers→enrich），`deploy-only` 已禁用；依赖锁定在 `mcp/requirements.txt`，publish.py 缺依赖时自举 `.venv-publish/`。统计（SEARCH_METRICS）默认未开通。Gridea Pro 原生 agentSearch 保持关闭，不迁 DNS。
+
+## 期刊生命周期与新格式（2027-01-02，程念审计 + Eliauk 指示）
+- 生命周期不用标签（污染标签页）：`config/lifecycle.json` 数据文件驱动，`mcp/audit_patch.py` 每次发布自动重算——羊毛/升级/周刊最新一期 active，旧期羊毛 expired、升级/周刊 superseded，文章页顶部横幅+列表轻提示，横幅直链最新一期。新一期发布后上一期自动标注，无需手工。人工标注（常青/即将截止等）写进 lifecycle.json 的 `manual` 段，覆盖自动结果。
+- 期刊新格式（第17期起，样板 deals-16/daily-upgrade-16）：一行署名→压缩 TL;DR→紧凑索引→第01条，栏目说明/往期/正文图移文末 issue-tail；手机首屏见第01条。
+- 审计后处理 `mcp/audit_patch.py`（render_public 自动跑）：图片真实尺寸兜底、RSS dc:creator、JSON-LD Person/三级面包屑/inLanguage/articleSection、robots Applebot-Extended、llms.txt 镜像规则+llms-full.txt、404 去 canonical、memos 外链 rel、期刊 TOC 生成。未做：search-index 瘦身、中文分类 slug 迁移（Eliauk 指示先不做）。

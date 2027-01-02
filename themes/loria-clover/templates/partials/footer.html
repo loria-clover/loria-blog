@@ -5,7 +5,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         {% if theme_config.footerImage %}
-          <img class="footer-image" src="{{ theme_config.footerImage }}" alt="">
+          <img class="footer-image" src="{{ theme_config.footerImage }}" alt="" width="96" height="96" loading="lazy" decoding="async">
         {% endif %}
         <a class="footer-site-name" href="/">{{ config.siteName }}</a>
         {% if theme_config.footerSlogan %}

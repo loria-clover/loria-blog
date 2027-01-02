@@ -17,7 +17,7 @@
         <a class="link-card" href="{{ link.siteLink }}" target="_blank" rel="noopener noreferrer">
           <span class="link-avatar">
             {% if link.avatar %}
-              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" loading="lazy">
+              <img src="{{ link.avatar }}" alt="{{ link.siteName }}" width="64" height="64" loading="lazy" decoding="async">
             {% else %}<span class="link-initial">🍀</span>{% endif %}
           </span>
           <span class="link-info">

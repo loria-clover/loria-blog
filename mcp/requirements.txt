@@ -2,3 +2,4 @@
 beautifulsoup4==4.15.0
 markdownify==1.2.4
 soupsieve==4.1.6
+Pillow==11.0.0

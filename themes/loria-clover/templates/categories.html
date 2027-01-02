@@ -10,7 +10,7 @@
     <div class="cat-grid">
       {% for category in categories %}
         <a class="cat-card" href="{{ category.link }}">
-          {% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" loading="lazy">{% endif %}
+          {% if category.cover %}<img src="{{ category.cover }}" alt="{{ category.name }}" width="800" height="450" loading="lazy" decoding="async">{% endif %}
           <h2>{{ category.name }}<span class="count">{{ category.count }} 篇</span></h2>
           {% if category.description %}<p>{{ category.description }}</p>{% endif %}
         </a>

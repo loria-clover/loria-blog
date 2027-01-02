@@ -2,7 +2,7 @@
 <article class="post-card">
   {% if theme_config.indexShowFeature and post.feature %}
     <a class="post-cover" href="{{ post.link }}">
-      <img src="{{ post.feature }}" alt="{{ post.title }}" loading="lazy">
+      <img src="{{ post.feature }}" alt="{{ post.title }}" width="1600" height="900" loading="lazy" decoding="async">
     </a>
   {% endif %}
 
