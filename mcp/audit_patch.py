@@ -198,7 +198,7 @@ def home_patch():
             cover = (f'<a class="home-hero-cover" href="/post/{hero["_slug"]}/">'
                      f'<img src="{_html.escape(str(hero["feature"]), quote=True)}" '
                      f'alt="{_html.escape(str(hero.get("title", "")), quote=True)}" '
-                     'width="1600" height="900" fetchpriority="high" decoding="async"></a>')
+                     'width="1600" height="900" fetchpriority="high"></a>')
         parts.append(
             '<section class="home-hero" aria-label="最新长文">'
             '<div class="home-sec-head"><h2>最新长文</h2>'
