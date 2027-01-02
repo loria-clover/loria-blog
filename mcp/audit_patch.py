@@ -119,6 +119,141 @@ def _img_dims(src):
         return None
 
 
+# ---------- 首页门厅（2027-01-02 Eliauk 批准改版） ----------
+# 模板 index.html 只留 <!-- HOME_SECTIONS --> 占位；这里每次发布按
+# posts/ + config/memos.json 现算注入：今日期刊双卡（最新一期自动
+# 跟随）、最新长文大卡、闪念横条。列表里期刊卡降一档（is-journal
+# 紧凑行）、大卡那篇从列表移除防重复；分页/归档/分类页不动。
+_JOURNAL_RE = re.compile(r"(?:deals|daily-upgrade(?:-weekly)?)-\d+$")
+
+def _home_posts():
+    posts = []
+    for f in sorted((BLOG / "posts").glob("*.md")):
+        meta, body = _front_matter(f.read_text(encoding="utf-8"))
+        if meta.get("published") != "true" or meta.get("hideInList") == "true":
+            continue
+        meta["_slug"] = f.stem
+        meta["_body"] = body
+        posts.append(meta)
+    posts.sort(key=lambda m: str(m.get("createdAt", "")), reverse=True)
+    return posts
+
+def _short_title(title):
+    return re.sub(r"^[^：:]{0,16}第\s*\d+\s*期[：:]\s*", "", title)
+
+def _issue_no(slug):
+    m = re.search(r"(\d+)$", slug)
+    return m.group(1) if m else ""
+
+def _date_label(meta):
+    return str(meta.get("createdAt", ""))[:10]
+
+def _journal_card(meta, kind):
+    slug, title = meta["_slug"], _short_title(str(meta.get("title", "")))
+    if kind == "upgrade":
+        scores = [int(x) for x in re.findall(r'up-score"><b>(\d+)</b>', meta["_body"])]
+        n = len(re.findall(r'class="up-item"', meta["_body"]))
+        meta_line = f"{n} 条推荐 · 最高 {max(scores)} 分" if scores else f"{n} 条推荐"
+        kicker, cls = "每日升级", "is-upgrade"
+    else:
+        n = len(re.findall(r'class="dl-item"', meta["_body"]))
+        seg = next((x for x in re.split(r"[，、]", title)
+                    if any(w in x for w in ("截止", "最后", "收口"))), "")
+        meta_line = f"{n} 件福利" + (f" · {seg}" if seg else " · 官方入口，风险写清")
+        kicker, cls = "羊毛日报", "is-deals"
+    return (f'<a class="home-journal-card {cls}" href="/post/{slug}/">'
+            f'<p class="home-journal-kicker">{kicker} · 第 {_issue_no(slug)} 期'
+            f'<time>{_date_label(meta)[5:]}</time></p>'
+            f'<h3>{_html.escape(title)}</h3>'
+            f'<p class="home-journal-meta">{_html.escape(meta_line)}'
+            f'<span class="home-journal-go">读这一期 →</span></p></a>')
+
+def _memo_plain(content, limit=52):
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
+    t = re.sub(r"#[^\s#]+", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:limit] + ("…" if len(t) > limit else "")
+
+def home_patch():
+    index = OUTPUT / "index.html"
+    if not index.exists():
+        return
+    posts = _home_posts()
+    upgrade = next((m for m in posts if re.fullmatch(r"daily-upgrade-\d+", m["_slug"])), None)
+    deals = next((m for m in posts if re.fullmatch(r"deals-\d+", m["_slug"])), None)
+    hero = next((m for m in posts if not _JOURNAL_RE.fullmatch(m["_slug"])), None)
+    parts = []
+    if upgrade or deals:
+        cards = "".join(_journal_card(m, k) for m, k in
+                        ((upgrade, "upgrade"), (deals, "deals")) if m)
+        parts.append('<section class="home-today" aria-label="今日期刊">'
+                     '<div class="home-sec-head"><h2>今日期刊</h2>'
+                     '<span>每天早上更新</span></div>'
+                     f'<div class="home-journal-grid">{cards}</div></section>')
+    if hero:
+        cats = hero.get("categories") or []
+        cat = cats[0] if isinstance(cats, list) and cats else ""
+        cover = ""
+        if hero.get("feature"):
+            cover = (f'<a class="home-hero-cover" href="/post/{hero["_slug"]}/">'
+                     f'<img src="{_html.escape(str(hero["feature"]), quote=True)}" '
+                     f'alt="{_html.escape(str(hero.get("title", "")), quote=True)}" '
+                     'width="1600" height="900" fetchpriority="high" decoding="async"></a>')
+        parts.append(
+            '<section class="home-hero" aria-label="最新长文">'
+            '<div class="home-sec-head"><h2>最新长文</h2>'
+            f'<span>{_date_label(hero)}' + (f' · {_html.escape(str(cat))}' if cat else "") + '</span></div>'
+            f'{cover}<h3 class="home-hero-title"><a href="/post/{hero["_slug"]}/">'
+            f'{_html.escape(str(hero.get("title", "")))}</a></h3>'
+            f'<p class="home-hero-excerpt">{_html.escape(str(hero.get("description", "")))}</p>'
+            f'<p class="home-hero-more"><a href="/post/{hero["_slug"]}/">阅读全文 →</a></p></section>')
+    try:
+        memos = json.loads((BLOG / "config" / "memos.json").read_text(encoding="utf-8"))["memos"]
+    except Exception:
+        memos = []
+    if memos:
+        rows = ""
+        for memo in memos[:3]:
+            try:
+                dt = datetime.fromisoformat(str(memo["createdAt"]).replace("Z", "+00:00"))
+                when = dt.astimezone(ZoneInfo("Asia/Singapore")).strftime("%m-%d %H:%M")
+            except Exception:
+                when = ""
+            rows += (f'<a class="home-memo-row" href="/memos/"><time>{when}</time>'
+                     f'<span>{_html.escape(_memo_plain(str(memo.get("content", ""))))}</span></a>')
+        parts.append('<section class="home-memos" aria-label="最新闪念">'
+                     '<div class="home-sec-head"><h2>闪念</h2>'
+                     '<a href="/memos/">全部闪念 →</a></div>'
+                     f'<div class="home-memo-list">{rows}</div></section>')
+    h = index.read_text(encoding="utf-8")
+    block = "\n".join(parts)
+    if "<!-- HOME_SECTIONS -->" in h:
+        h = h.replace("<!-- HOME_SECTIONS -->", block, 1)
+    elif 'class="home-today"' not in h and '<div class="post-list">' in h:
+        h = h.replace('<div class="post-list">', block + '\n<div class="post-list">', 1)
+    # 列表：大卡那篇移除防重复；期刊卡降一档为紧凑行（分页不动）
+    def _card(mo):
+        block_html = mo.group(0)
+        sm = re.search(r'href="/post/([^/]+)/"', block_html)
+        if not sm:
+            return block_html
+        if hero and sm.group(1) == hero["_slug"]:
+            return ""
+        if _JOURNAL_RE.fullmatch(sm.group(1)):
+            return block_html.replace('<article class="post-card">',
+                                      '<article class="post-card is-journal">', 1)
+        return block_html
+    h = re.sub(r'<article class="post-card">.*?</article>', _card, h, flags=re.S)
+    if 'class="home-list-head"' not in h:
+        h = h.replace('<div class="post-list">',
+                      '<div class="home-sec-head home-list-head"><h2>最近更新</h2>'
+                      '<a href="/archives/">全部归档 →</a></div>\n<div class="post-list">', 1)
+    index.write_text(h, encoding="utf-8")
+    print(f"首页门厅注入：升级 {upgrade['_slug'] if upgrade else '-'}、"
+          f"羊毛 {deals['_slug'] if deals else '-'}、长文 {hero['_slug'] if hero else '-'}、"
+          f"闪念 {min(len(memos), 3)} 条")
+
+
 def audit_patch():
     entries = refresh_lifecycle()
     n_banner = n_badge = n_img = 0
@@ -214,6 +349,7 @@ def audit_patch():
         h = _jsonld_patch(h, rel, entries)
         if h != orig:
             f.write_text(h, encoding="utf-8")
+    home_patch()
     _feed_patch()
     _robots_patch()
     _llms_patch(entries)
