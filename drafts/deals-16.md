@@ -73,11 +73,11 @@ feature: "/images/covers/deals-16.webp"
 </dl></section>
 
 <section class="dl-item" id="dl-06">
-<p class="dl-kicker">06 · 工具 · 1 月 3 日截止，开发者口径</p><h2>WiseFlow Pro 终身免费：新账号 1 月 3 日前注册自动解锁</h2><p class="dl-value">价值：<b>Pro 终身免费（美区原价 $6.99/月）；新账号自动解锁，无码、无需绑卡（开发者口径）</b></p>
-<div class="dl-links"><a class="dl-linkcard" href="https://winningpc.com/wiseflow-pro-free-lifetime-ios-android/">官方入口<small>winningpc.com</small></a></div>
+<p class="dl-kicker">06 · 工具 · 待验证线索（2027-01-02 更正）</p><h2>WiseFlow Pro 终身免费：新账号 1 月 3 日前注册自动解锁</h2><p class="dl-value">价值：<b>Pro 终身免费（美区原价 $6.99/月）；新账号自动解锁，无码、无需绑卡（开发者口径，未实测）</b></p>
+<div class="dl-links"><a class="dl-linkcard" href="https://winningpc.com/wiseflow-pro-free-lifetime-ios-android/">第三方核查页（非官方入口）<small>winningpc.com</small></a></div>
 <dl class="dl-fields">
 <div class="dl-field"><dt>是什么</dt><dd>记账应用 WiseFlow（iPhone 与 Android）的假期活动：2027-01-03 美东时间结束前新建账号，自动解锁 Pro 终身免费。口径来自开发者，商店页面本身不显示这个活动，第三方核查未注册实测——所以这条标注为开发者口径，领之前心里有数。</dd></div>
 <div class="dl-field"><dt>怎么领</dt><dd>1. 在 App Store 或 Google Play 下载 WiseFlow；2. 1 月 3 日前新建账号（老账号不符合）；3. 进应用确认 Pro 状态是否为终身，而非 7 天试用；4. 不是终身就别投入记账数据。</dd></div>
-<div class="dl-field warn"><dt>坑与风险</dt><dd>它平时给新用户 7 天 Pro 试用，所以「能用 Pro 功能」不等于领到了终身版，要看账号内到期显示。每人每机限领一次。记账应用要交财务数据，介意隐私的先读隐私政策再注册。</dd></div>
+<div class="dl-field warn"><dt>坑与风险</dt><dd>它平时给新用户 7 天 Pro 试用，所以「能用 Pro 功能」不等于领到了终身版，要看账号内到期显示。每人每机限领一次。记账应用要交财务数据，介意隐私的先读隐私政策再注册；验证前只用虚构账目，别拿真实财务数据试。</dd></div>
 <div class="dl-field"><dt>时效</dt><dd>新账号注册截止 2027-01-03 美东时间结束（新加坡时间约 2027-01-04 中午）；以开发者口径为准。</dd></div>
 </dl></section>
