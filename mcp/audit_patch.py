@@ -161,26 +161,18 @@ def _journal_card(meta, kind):
                     if any(w in x for w in ("截止", "最后", "收口"))), "")
         meta_line = f"{n} 件福利" + (f" · {seg}" if seg else " · 官方入口，风险写清")
         name, cls = "羊毛日报", "is-deals"
-    # 简单双卡精修（2027-01-02 Eliauk 选定，报纸刊头版撤下）：
-    # 杂志封面感——上半该期封面图（frontmatter feature 现取，
-    # 自动跟随；无封面主题色块兜底）+ 左上角期号徽标，下半刊名
-    # 小标签、本期标题、日期·条数信息行、右下箭头。整卡可点。
-    feature = meta.get("feature")
-    if isinstance(feature, str) and feature:
-        cover = (f'<img src="{_html.escape(feature, quote=True)}" '
-                 f'alt="{_html.escape(name, quote=True)}第 {_issue_no(slug)} 期封面" '
-                 'width="1600" height="900" loading="eager" decoding="async">')
-    else:
-        cover = f'<span class="hj-cover-fallback" aria-hidden="true">{name}</span>'
-    return (f'<a class="home-journal-card {cls}" href="/post/{slug}/" '
+    # 纯文字期刊条（2027-01-02 Eliauk：封面卡与文章卡太相近）：
+    # 不用封面图、不用圆角卡片——大期号数字 + 刊名小标签与本期
+    # 标题 + 右侧信息与箭头，细线分隔，像报纸目录/期刊架。
+    return (f'<a class="hj-row {cls}" href="/post/{slug}/" '
             f'aria-label="{name}第 {_issue_no(slug)} 期：{_html.escape(title, quote=True)}">'
-            f'<span class="hj-cover">{cover}'
-            f'<span class="hj-badge">第 {_issue_no(slug)} 期</span></span>'
-            f'<span class="hj-body"><span class="hj-kicker">{name}</span>'
-            f'<h3 class="hj-title">{_html.escape(title)}</h3>'
-            f'<span class="hj-meta"><span><time>{_date_label(meta)}</time>'
-            f' · {_html.escape(meta_line)}</span>'
-            f'<span class="hj-arrow" aria-hidden="true">→</span></span></span></a>')
+            f'<span class="hj-no" aria-hidden="true">{_issue_no(slug)}</span>'
+            f'<span class="hj-main"><span class="hj-kicker">{name}'
+            f' · 第 {_issue_no(slug)} 期</span>'
+            f'<span class="hj-title">{_html.escape(title)}</span></span>'
+            f'<span class="hj-side"><span class="hj-meta">'
+            f'{_html.escape(meta_line)}</span>'
+            f'<span class="hj-arrow" aria-hidden="true">→</span></span></a>')
 
 def _memo_plain(content, limit=52):
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
@@ -200,9 +192,10 @@ def home_patch():
     if upgrade or deals:
         cards = "".join(_journal_card(m, k) for m, k in
                         ((upgrade, "upgrade"), (deals, "deals")) if m)
-        # 刊头本身即标题，不再加「今日期刊」小节头（减法）
         parts.append('<section class="home-today" aria-label="今日期刊">'
-                     f'<div class="home-journal-grid">{cards}</div></section>')
+                     '<div class="home-sec-head"><h2>今日期刊</h2>'
+                     '<span>每天早上更新</span></div>'
+                     f'<div class="home-journals">{cards}</div></section>')
     if hero:
         cats = hero.get("categories") or []
         cat = cats[0] if isinstance(cats, list) and cats else ""
