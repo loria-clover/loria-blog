@@ -154,19 +154,25 @@ def _journal_card(meta, kind):
         scores = [int(x) for x in re.findall(r'up-score"><b>(\d+)</b>', meta["_body"])]
         n = len(re.findall(r'class="up-item"', meta["_body"]))
         meta_line = f"{n} 条推荐 · 最高 {max(scores)} 分" if scores else f"{n} 条推荐"
-        kicker, cls = "每日升级", "is-upgrade"
+        name, en, cls = "每日升级", "DAILY UPGRADE", "is-upgrade"
     else:
         n = len(re.findall(r'class="dl-item"', meta["_body"]))
         seg = next((x for x in re.split(r"[，、]", title)
                     if any(w in x for w in ("截止", "最后", "收口"))), "")
         meta_line = f"{n} 件福利" + (f" · {seg}" if seg else " · 官方入口，风险写清")
-        kicker, cls = "羊毛日报", "is-deals"
-    return (f'<a class="home-journal-card {cls}" href="/post/{slug}/">'
-            f'<p class="home-journal-kicker">{kicker} · 第 {_issue_no(slug)} 期'
-            f'<time>{_date_label(meta)[5:]}</time></p>'
-            f'<h3>{_html.escape(title)}</h3>'
-            f'<p class="home-journal-meta">{_html.escape(meta_line)}'
-            f'<span class="home-journal-go">读这一期 →</span></p></a>')
+        name, en, cls = "羊毛日报", "DAILY DEALS", "is-deals"
+    # 报纸刊头结构（2027-01-02 Eliauk：要像期刊）：双线报头由 CSS
+    # 画，信息行=期号/日期，刊名大字+英文小字，本期标题作头条，
+    # 条数/分数作报头小字栏，底部双线收尾。整卡可点。
+    return (f'<a class="home-journal-card {cls}" href="/post/{slug}/" '
+            f'aria-label="{name}第 {_issue_no(slug)} 期：{_html.escape(title, quote=True)}">'
+            f'<span class="hj-info"><span>第 {_issue_no(slug)} 期</span>'
+            f'<time>{_date_label(meta)} · Asia/Singapore</time></span>'
+            f'<span class="hj-name">{name}</span>'
+            f'<span class="hj-en">{en}</span>'
+            f'<h3 class="hj-headline">{_html.escape(title)}</h3>'
+            f'<span class="hj-meta"><span>{_html.escape(meta_line)}</span>'
+            f'<span class="hj-go">读这一期 →</span></span></a>')
 
 def _memo_plain(content, limit=52):
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
@@ -186,9 +192,8 @@ def home_patch():
     if upgrade or deals:
         cards = "".join(_journal_card(m, k) for m, k in
                         ((upgrade, "upgrade"), (deals, "deals")) if m)
+        # 刊头本身即标题，不再加「今日期刊」小节头（减法）
         parts.append('<section class="home-today" aria-label="今日期刊">'
-                     '<div class="home-sec-head"><h2>今日期刊</h2>'
-                     '<span>每天早上更新</span></div>'
                      f'<div class="home-journal-grid">{cards}</div></section>')
     if hero:
         cats = hero.get("categories") or []
