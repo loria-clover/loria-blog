@@ -154,25 +154,33 @@ def _journal_card(meta, kind):
         scores = [int(x) for x in re.findall(r'up-score"><b>(\d+)</b>', meta["_body"])]
         n = len(re.findall(r'class="up-item"', meta["_body"]))
         meta_line = f"{n} 条推荐 · 最高 {max(scores)} 分" if scores else f"{n} 条推荐"
-        name, en, cls = "每日升级", "DAILY UPGRADE", "is-upgrade"
+        name, cls = "每日升级", "is-upgrade"
     else:
         n = len(re.findall(r'class="dl-item"', meta["_body"]))
         seg = next((x for x in re.split(r"[，、]", title)
                     if any(w in x for w in ("截止", "最后", "收口"))), "")
         meta_line = f"{n} 件福利" + (f" · {seg}" if seg else " · 官方入口，风险写清")
-        name, en, cls = "羊毛日报", "DAILY DEALS", "is-deals"
-    # 报纸刊头结构（2027-01-02 Eliauk：要像期刊）：双线报头由 CSS
-    # 画，信息行=期号/日期，刊名大字+英文小字，本期标题作头条，
-    # 条数/分数作报头小字栏，底部双线收尾。整卡可点。
+        name, cls = "羊毛日报", "is-deals"
+    # 简单双卡精修（2027-01-02 Eliauk 选定，报纸刊头版撤下）：
+    # 杂志封面感——上半该期封面图（frontmatter feature 现取，
+    # 自动跟随；无封面主题色块兜底）+ 左上角期号徽标，下半刊名
+    # 小标签、本期标题、日期·条数信息行、右下箭头。整卡可点。
+    feature = meta.get("feature")
+    if isinstance(feature, str) and feature:
+        cover = (f'<img src="{_html.escape(feature, quote=True)}" '
+                 f'alt="{_html.escape(name, quote=True)}第 {_issue_no(slug)} 期封面" '
+                 'width="1600" height="900" loading="lazy" decoding="async">')
+    else:
+        cover = f'<span class="hj-cover-fallback" aria-hidden="true">{name}</span>'
     return (f'<a class="home-journal-card {cls}" href="/post/{slug}/" '
             f'aria-label="{name}第 {_issue_no(slug)} 期：{_html.escape(title, quote=True)}">'
-            f'<span class="hj-info"><span>第 {_issue_no(slug)} 期</span>'
-            f'<time>{_date_label(meta)} · Asia/Singapore</time></span>'
-            f'<span class="hj-name">{name}</span>'
-            f'<span class="hj-en">{en}</span>'
-            f'<h3 class="hj-headline">{_html.escape(title)}</h3>'
-            f'<span class="hj-meta"><span>{_html.escape(meta_line)}</span>'
-            f'<span class="hj-go">读这一期 →</span></span></a>')
+            f'<span class="hj-cover">{cover}'
+            f'<span class="hj-badge">第 {_issue_no(slug)} 期</span></span>'
+            f'<span class="hj-body"><span class="hj-kicker">{name}</span>'
+            f'<h3 class="hj-title">{_html.escape(title)}</h3>'
+            f'<span class="hj-meta"><span><time>{_date_label(meta)}</time>'
+            f' · {_html.escape(meta_line)}</span>'
+            f'<span class="hj-arrow" aria-hidden="true">→</span></span></span></a>')
 
 def _memo_plain(content, limit=52):
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", content)
