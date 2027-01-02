@@ -169,7 +169,7 @@ def _journal_card(meta, kind):
     if isinstance(feature, str) and feature:
         cover = (f'<img src="{_html.escape(feature, quote=True)}" '
                  f'alt="{_html.escape(name, quote=True)}第 {_issue_no(slug)} 期封面" '
-                 'width="1600" height="900" loading="lazy" decoding="async">')
+                 'width="1600" height="900" loading="eager" decoding="async">')
     else:
         cover = f'<span class="hj-cover-fallback" aria-hidden="true">{name}</span>'
     return (f'<a class="home-journal-card {cls}" href="/post/{slug}/" '
