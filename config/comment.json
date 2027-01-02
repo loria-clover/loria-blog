@@ -3,8 +3,8 @@
   "platform": "Waline",
   "platformConfigs": {
     "Waline": {
-      "serverURL": "https://loria-waline.vercel.app",
-      "serverURLs": "https://loria-waline.vercel.app"
+      "serverURL": "https://loria-comments.pages.dev",
+      "serverURLs": "https://loria-comments.pages.dev"
     }
   }
 }
